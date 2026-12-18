@@ -1,0 +1,32 @@
+{
+  "name": "exquisite-chain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chain Reaction (working title: Exquisite Chain) — browser party game monorepo",
+  "workspaces": [
+    "packages/shared-types",
+    "apps/server",
+    "apps/client"
+  ],
+  "scripts": {
+    "build": "npm run build -w @exquisite-chain/shared-types && npm run build -w @exquisite-chain/server && npm run build -w @exquisite-chain/client",
+    "build:shared": "npm run build -w @exquisite-chain/shared-types",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:server": "npm run test -w @exquisite-chain/server",
+    "harness": "npm run harness -w @exquisite-chain/server",
+    "dev": "npm run build:shared && concurrently -k -n server,client -c blue,magenta \"npm run dev -w @exquisite-chain/server\" \"npm run dev -w @exquisite-chain/client\"",
+    "dev:server": "npm run build:shared && npm run dev -w @exquisite-chain/server",
+    "dev:client": "npm run build:shared && npm run dev -w @exquisite-chain/client"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

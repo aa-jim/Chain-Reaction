@@ -1,6 +1,6 @@
 # Chain Reaction
 
-Working title: **Exquisite Chain** — a browser party game that combines the telephone game with drawing and guessing. 4–6 players write, pass, draw, interpret, unfold the ridiculous results, vote in secret and tally the laughs.
+*(Working title during design: Exquisite Chain.)* A browser party game that combines the telephone game with drawing and guessing. 4–6 players write, pass, draw, interpret, unfold the ridiculous results, vote in secret, and tally the laughs.
 
 This repository is being built from `Exquisite_Chain_Tech_Spec_v0.2.md` and the live Figma file [Chain Reaction](https://www.figma.com/design/nTUjLnYu80vcNNtxW5epdF/Chain-Reaction).
 
@@ -45,6 +45,20 @@ npm run build
 ```
 
 `npm run harness` drives a full 4-player game over raw Socket.IO events (including forced timeout and forced tie) and asserts each phase.
+
+## Deployment
+
+- **Server:** Node + Socket.IO (stateful WebSocket host). Set `CLIENT_ORIGIN` to the deployed client origin, and `REDIS_URL` to a Redis instance for durable room storage across restarts.
+- **Client:** static Vite build (`npm run build -w @exquisite-chain/client`), hosted on any static host. Set `VITE_SERVER_URL` at build time to the server URL.
+- **Redis:** required for production room persistence/recovery; without `REDIS_URL` the server uses in-memory storage (local dev/tests only).
+
+Docker (server + Redis):
+
+```bash
+docker compose up --build
+```
+
+The server exposes `GET /healthz` for health checks.
 
 ## Repository layout
 

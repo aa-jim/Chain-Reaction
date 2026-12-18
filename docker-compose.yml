@@ -1,0 +1,31 @@
+﻿services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      PORT: 3001
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-http://localhost:5173}
+      REDIS_URL: redis://redis:6379
+      ROOM_TTL_SECONDS: ${ROOM_TTL_SECONDS:-7200}
+      ROOM_GRACE_TTL_SECONDS: ${ROOM_GRACE_TTL_SECONDS:-1800}
+      STEP_DURATION_SECONDS: ${STEP_DURATION_SECONDS:-60}
+      VOTING_DURATION_SECONDS: ${VOTING_DURATION_SECONDS:-120}
+      WARNING_SECONDS: ${WARNING_SECONDS:-10}
+    ports:
+      - "3001:3001"
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+volumes:
+  redis-data:

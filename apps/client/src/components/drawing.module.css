@@ -1,0 +1,62 @@
+/* Drawing surfaces: printed grid paper with a red margin rule. */
+
+.paper {
+  --grid-size: 20px;
+  position: relative;
+  aspect-ratio: 3 / 2;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--canvas-paper);
+  background-image:
+    linear-gradient(var(--canvas-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--canvas-grid) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: -1px -1px;
+  border: var(--border);
+}
+
+.paperCompact {
+  --grid-size: 9px;
+}
+
+.paperPlain {
+  background-image: none;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.interactive {
+  border-radius: 0;
+}
+
+.drawCanvas {
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.drawCanvas[data-drawing='active'] {
+  cursor: crosshair;
+}
+
+.marginLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 5%;
+  width: 1px;
+  background: var(--canvas-margin);
+  pointer-events: none;
+}
+
+.interactive:focus-within {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}

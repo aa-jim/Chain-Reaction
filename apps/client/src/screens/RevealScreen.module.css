@@ -1,0 +1,262 @@
+.body {
+  margin-top: 20px;
+}
+
+.emptyCard {
+  padding: 22px;
+  background: var(--color-paper);
+  border: var(--border);
+  font-size: var(--text-lead);
+  color: var(--color-ink);
+}
+
+/* --- Controls ------------------------------------------------------------ */
+
+.controls {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.navGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.navBtn {
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  font-size: 17px;
+  line-height: 1;
+  box-shadow: none;
+}
+
+.navBtn:hover:not(:disabled),
+.pickerBtn:hover:not(:disabled) {
+  background: var(--color-paper);
+  transform: none;
+}
+
+.navBtn:active:not(:disabled),
+.pickerBtn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.pickerWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.pickerBtn {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+  box-shadow: none;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pickerPanel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 25;
+  width: 270px;
+  max-width: calc(100vw - 40px);
+  background: var(--color-paper);
+  border: var(--border);
+  box-shadow: var(--shadow-hard-sm);
+  padding: 12px;
+}
+
+.pickerEyebrow {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 8px;
+}
+
+.pickerList {
+  display: grid;
+  gap: 2px;
+}
+
+.pickerItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.pickerItem:hover {
+  background: var(--color-bg);
+}
+
+.pickerItemActive {
+  background: var(--color-selected-bg);
+  border-color: var(--color-leaf);
+  font-weight: 700;
+}
+
+.pickerItemActive:hover {
+  background: var(--color-selected-bg);
+}
+
+.actionBtn {
+  min-height: 40px;
+  padding: 0 18px;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+/* --- Entry cards --------------------------------------------------------- */
+
+.cards {
+  margin-top: 16px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(var(--reveal-cols, 3), minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.entryCard {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 12px;
+  background: var(--color-paper);
+  border: var(--border);
+}
+
+.entryLast {
+  background: var(--color-highlight-bg);
+}
+
+.entryEyebrow {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-mono-sm);
+  letter-spacing: var(--tracking-mono);
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.entryText {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: var(--text-hand);
+  line-height: 1.18;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.entryBlank {
+  font-family: var(--font-body);
+  font-size: var(--text-helper);
+  line-height: 1.45;
+  color: var(--color-muted);
+  padding: 4px 0;
+}
+
+.entryDrawing.entryDrawing {
+  border: none;
+  background-color: transparent;
+  height: clamp(108px, 9.2vw, 132px);
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 3 / 2;
+  align-self: center;
+  margin: 0 auto;
+}
+
+.entryAuthor {
+  margin-top: auto;
+  padding-top: 2px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-muted);
+}
+
+.pageFooter {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-mono);
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .cards {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .controls {
+    margin-top: 16px;
+    gap: 10px;
+  }
+
+  .navGroup {
+    gap: 4px;
+  }
+
+  .pickerBtn {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .actionBtn {
+    flex: 1 1 auto;
+  }
+
+  .actionBtn:global(.btn) {
+    min-height: 42px;
+  }
+
+  .cards {
+    margin-top: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .entryCard {
+    padding: 12px 14px 10px;
+  }
+
+  .entryText {
+    font-size: var(--text-hand);
+  }
+}

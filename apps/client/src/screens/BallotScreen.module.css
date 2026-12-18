@@ -1,0 +1,397 @@
+.loadingCard {
+  margin-top: 22px;
+}
+
+/* --- Tabs ---------------------------------------------------------------- */
+
+.tabs {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 10px;
+  background: var(--color-paper);
+  border: var(--border);
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-mono-sm);
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
+}
+
+.tab:hover {
+  background: var(--color-bg);
+}
+
+.tabActive {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.tabActive:hover {
+  background: var(--color-ink);
+}
+
+.tabLocked {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.tabMark {
+  color: var(--color-leaf);
+  font-size: 11px;
+}
+
+.tabActive .tabMark {
+  color: var(--color-paper);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* --- Card ---------------------------------------------------------------- */
+
+.card {
+  margin-top: 14px;
+  padding: 16px 16px 14px;
+  background: var(--color-paper);
+  border: var(--border);
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.cardHeadText {
+  min-width: 0;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-title);
+  line-height: var(--lh-display);
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  font-variation-settings: 'SOFT' 0, 'WONK' 1;
+  overflow-wrap: anywhere;
+}
+
+.cardDesc {
+  margin-top: 4px;
+  font-size: var(--text-helper);
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.pointsBadge {
+  flex: none;
+  min-height: 24px;
+  padding: 3px 10px;
+  font-size: var(--text-mono-sm);
+}
+
+.rows {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 8px;
+  background: var(--color-paper);
+  border: var(--border);
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+
+.rowSelected {
+  background: var(--color-selected-bg);
+}
+
+.rowOwn {
+  background: var(--color-disabled-bg);
+  border-color: var(--color-rule);
+}
+
+.rowDrawing {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.letter {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--color-ticket-bg);
+  border: var(--border);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-mono-sm);
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+}
+
+.rowOwn .letter {
+  background: var(--color-paper);
+  border-color: var(--color-rule);
+  color: var(--color-muted);
+}
+
+.rowText {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--text-body);
+  line-height: 1.4;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.rowTextMuted {
+  color: var(--color-muted);
+}
+
+.rowOwn .rowText {
+  color: var(--color-muted);
+}
+
+.thumb.thumb {
+  flex: none;
+  width: 118px;
+  border: var(--border);
+  border-color: var(--color-rule);
+  background-color: var(--color-paper);
+  border-radius: 0;
+}
+
+.rowControl {
+  flex: none;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.chooseBtn {
+  min-height: 32px;
+  padding: 4px 14px;
+  background: var(--color-paper);
+  border: var(--border);
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+
+.chooseBtn:hover {
+  background: var(--color-bg);
+}
+
+.chooseBtn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.chipSelected,
+.chipOwn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 9px;
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.chipSelected {
+  font-family: var(--font-body);
+}
+
+.chipOwn {
+  min-height: 24px;
+  padding: 3px 8px;
+  border-color: var(--color-rule);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-mono-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.hiddenNote {
+  margin-top: 12px;
+}
+
+.hiddenNoteText {
+  font-size: var(--text-mono-sm);
+  letter-spacing: 0.03em;
+}
+
+.emptyRows {
+  margin-top: 14px;
+  font-size: var(--text-helper);
+  color: var(--color-muted);
+}
+
+/* --- Footer -------------------------------------------------------------- */
+
+.foot {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.footHint {
+  min-width: 0;
+  font-size: var(--text-helper);
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.footError {
+  font-weight: 700;
+  color: var(--color-danger);
+}
+
+.lockBtn {
+  flex: none;
+  min-height: 42px;
+  padding: 0 20px;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+/* --- Sealed -------------------------------------------------------------- */
+
+.sealedCard {
+  margin-top: 20px;
+  padding: 16px 22px 18px;
+  background: var(--color-margin-bg);
+  border: var(--border);
+  box-shadow: var(--shadow-hard);
+}
+
+.sealedEyebrow {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  line-height: 1.4;
+}
+
+.sealedHeadline {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  font-variation-settings: 'SOFT' 0, 'WONK' 1;
+  overflow-wrap: anywhere;
+}
+
+.sealedBody {
+  margin-top: 8px;
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.sealedBadgeRow {
+  margin-top: 14px;
+  display: flex;
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .tabs {
+    margin-top: 14px;
+    gap: 5px;
+  }
+
+  .tab {
+    min-height: 28px;
+    padding: 3px 8px;
+    font-size: 9px;
+  }
+
+  .card {
+    margin-top: 12px;
+    padding: 14px 12px 12px;
+  }
+
+  .cardHead {
+    gap: 10px;
+  }
+
+  .row {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding: 7px 8px;
+  }
+
+  .rowDrawing {
+    flex-wrap: nowrap;
+  }
+
+  .thumb.thumb {
+    width: 92px;
+  }
+
+  .foot {
+    margin-top: 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .lockBtn {
+    width: 100%;
+  }
+
+  .sealedCard {
+    padding: 14px 14px 16px;
+    box-shadow: var(--shadow-hard-sm);
+  }
+}

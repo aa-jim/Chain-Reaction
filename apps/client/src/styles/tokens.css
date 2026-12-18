@@ -1,0 +1,161 @@
+/**
+ * Design tokens — audited from Figma file nTUjLnYu80vcNNtxW5epdF.
+ * Provenance and raw counts: docs/design-tokens.md.
+ * Components must use these custom properties; no hardcoded hex values in CSS modules or TSX.
+ */
+:root {
+  /* Primitives — colour */
+  --c-ink-900: #252923;
+  --c-ink-600: #55554a;
+  --c-paper: #fffbf0;
+  --c-cream: #f5eedd;
+  --c-rust-600: #963b2c;
+  --c-rust-500: #a43d2b;
+  --c-rust-400: #b9553e;
+  --c-rust-200: #bc7769;
+  --c-moss-800: #364630;
+  --c-moss-500: #77876d;
+  --c-moss-100: #dae0ca;
+  --c-olive-400: #89934f;
+  --c-ochre-500: #eac769;
+  --c-ochre-600: #d59b42;
+  --c-butter: #efe1b6;
+  --c-sand-300: #d2c8b0;
+  --c-sand-200: #ddd4bf;
+  --c-peach-200: #eed7c9;
+  --c-white: #ffffff;
+  --c-black: #000000;
+  --c-scrim: rgba(37, 41, 35, 0.48);
+
+  /* Canvas ink palette (closed enum: INK_COLORS) */
+  --ink-ink: #252923;
+  --ink-tomato: #963b2c;
+  --ink-leaf: #364630;
+  --ink-ochre: #eac769;
+  --ink-chalk: #fffbf0;
+
+  /* Semantic colours */
+  --color-bg: var(--c-cream);
+  --color-paper: var(--c-paper);
+  --color-ink: var(--c-ink-900);
+  --color-muted: var(--c-ink-600);
+  --color-accent: var(--c-rust-600);
+  --color-accent-ink: var(--c-paper);
+  --color-accent-soft: var(--c-rust-400);
+  --color-danger: var(--c-rust-600);
+  --color-leaf: var(--c-moss-800);
+  --color-line: var(--c-ink-900);
+  --color-rule: var(--c-sand-300);
+  --color-hairline: var(--c-sand-200);
+  --color-margin-bg: var(--c-moss-100);
+  --color-ticket-bg: var(--c-butter);
+  --color-badge-bg: var(--c-ochre-500);
+  --color-alert-bg: var(--c-peach-200);
+  --color-selected-bg: var(--c-moss-100);
+  --color-highlight-bg: var(--c-butter);
+  --color-disabled-bg: var(--c-cream);
+  --color-disabled-ink: var(--c-ink-600);
+  --color-footer-bg: var(--c-ink-900);
+  --color-footer-ink: var(--c-paper);
+  --color-overlay: var(--c-scrim);
+  --color-receipt-tile: #5b8fc4;
+  --color-receipt-tile-deep: #3c6b9c;
+  --color-focus: var(--c-rust-600);
+
+  /* Canvas paper */
+  --canvas-paper: var(--c-paper);
+  --canvas-grid: var(--c-sand-200);
+  --canvas-margin: var(--c-rust-200);
+  --canvas-line: var(--c-sand-300);
+
+  /* Typography */
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'DM Mono', 'Cascadia Mono', Consolas, monospace;
+  --font-hand: 'Caveat Variable', 'Caveat', 'Segoe Print', cursive;
+
+  --text-display: 70px;
+  --text-title-xl: 60px;
+  --text-title: 30px;
+  --text-subtitle: 20px;
+  --text-brand: 21px;
+  --text-lead: 17px;
+  --text-body: 15px;
+  --text-body-strong: 16px;
+  --text-button: 14px;
+  --text-helper: 13px;
+  --text-mono: 11px;
+  --text-mono-sm: 10px;
+  --text-mono-xs: 9px;
+  --text-hand: 25px;
+  --text-hand-lg: 34px;
+
+  --lh-display: 1.06;
+  --lh-body: 1.36;
+  --tracking-mono: 0.03em;
+
+  /* Spacing & layout */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --gutter: 66px;
+  --content-max: 1308px;
+  --masthead-h: 72px;
+  --colophon-h: 47px;
+  --side-width: 360px;
+
+  /* Radius — only 2/4/7 exist in the file; pills use 999 */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 7px;
+  --radius-pill: 999px;
+
+  /* Borders & elevation */
+  --border: 1px solid var(--color-line);
+  --border-rule: 1px solid var(--color-rule);
+  --shadow-hard: 4px 4px 0 var(--color-ink);
+  --shadow-hard-sm: 3px 3px 0 var(--color-ink);
+  --shadow-hard-xs: 2px 2px 0 var(--color-ink);
+  --shadow-card: 4px 4px 0 var(--color-ink);
+  --shadow-modal: 5px 5px 0 var(--color-ink);
+
+  --motion-fast: 130ms;
+  --motion-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --text-display: 56px;
+    --text-title-xl: 51px;
+    --text-title: 27px;
+    --text-subtitle: 19px;
+    --text-lead: 16px;
+    --text-hand: 25px;
+    --text-hand-lg: 30px;
+    --gutter: 40px;
+    --side-width: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --text-display: 40px;
+    --text-title-xl: 42px;
+    --text-title: 25px;
+    --text-subtitle: 19px;
+    --text-brand: 18px;
+    --text-lead: 15px;
+    --text-mono: 10px;
+    --text-hand: 23px;
+    --text-hand-lg: 27px;
+    --gutter: 20px;
+    --masthead-h: 64px;
+    --colophon-h: 44px;
+  }
+}
