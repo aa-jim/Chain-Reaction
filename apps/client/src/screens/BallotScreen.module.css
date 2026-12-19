@@ -24,7 +24,6 @@
   line-height: 1.05;
   letter-spacing: -0.022em;
   color: var(--color-ink);
-  font-variation-settings: 'SOFT' 0, 'WONK' 1;
   overflow-wrap: anywhere;
 }
 
@@ -107,7 +106,6 @@
   line-height: 1.1;
   letter-spacing: -0.015em;
   color: var(--color-ink);
-  font-variation-settings: 'SOFT' 0, 'WONK' 1;
   overflow-wrap: anywhere;
 }
 
@@ -324,7 +322,6 @@
   line-height: 1.05;
   letter-spacing: -0.02em;
   color: var(--color-ink);
-  font-variation-settings: 'SOFT' 0, 'WONK' 1;
   overflow-wrap: anywhere;
 }
 

@@ -83,7 +83,7 @@
   --canvas-line: var(--c-sand);
 
   /* Typography */
-  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'DM Sans', 'Segoe UI', sans-serif;
   --font-ui: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'DM Sans', 'Segoe UI', sans-serif;
   --font-body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'DM Mono', 'Cascadia Mono', Consolas, monospace;

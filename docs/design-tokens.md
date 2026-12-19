@@ -14,8 +14,8 @@ Raw audit counts (top values across all 114 frames):
 | Strokes | `#252923` w1 (×1231), `#fffbf0` w1.4 (×114), `#364630` w1 (×108), `#d2c8b0` w1 (×81), `#ddd4bf` w0.7 (×33), `#bc7769` w0.85 (×33), `#55554a` w1 (×27), `#963b2c` w1 (×12), `#252923` w2–6 (×35) |
 | Corner radii | only `1`, `2`, `4`, `7` exist. The visual language is square-cornered print. |
 | Auto-layout gaps | 4, 6, 7, 8, 9, 10, 12, 13, 17, 18, 20, 22, 23 (8 dominates) |
-| Type families | Fraunces Bold (display), DM Sans Regular/Bold (body/UI), DM Mono Medium (labels/eyebrows/colophon), Caveat Bold (handwritten notes & inputs) |
-| Line height | Fraunces 106 %, DM Sans/DM Mono 136 %, Caveat 106 % |
+| Type families | Bricolage Grotesque Bold (display/UI), DM Sans Regular/Bold (body), DM Mono Medium (labels/eyebrows/colophon), Caveat Bold (handwritten notes & inputs) |
+| Line height | Bricolage Grotesque 106 %, DM Sans/DM Mono 136 %, Caveat 106 % |
 | Letter spacing | DM Mono 3 % for uppercase eyebrow labels, 0 % otherwise |
 
 ## Primitives (`apps/client/src/styles/tokens.css`)
@@ -60,18 +60,17 @@ Canvas ink palette (closed enum, `INK_COLORS` → hex only here):
 
 Fonts are bundled locally through `@fontsource` packages (no runtime Google Fonts request):
 
-- `@fontsource-variable/fraunces` → `Fraunces Variable` (display; Bold 700 in designs)
 - `@fontsource/dm-sans` → `DM Sans` (400 Regular, 700 Bold)
 - `@fontsource/dm-mono` → `DM Mono` (500 Medium)
 - `@fontsource-variable/caveat` → `Caveat Variable` (Bold 700)
 
 | Role | Desktop | Tablet | Phone | Family / weight | Line-height |
 |---|---|---|---|---|---|
-| Display (cover title) | 70 px | 56 px | 40 px | Fraunces 700 | 106 % |
-| Display screen title | 60 px | 51 px | 42 px | Fraunces 700 | 106 % |
-| Title | 30 px | 27 px | 25 px | Fraunces 700 | 106 % |
-| Subtitle | 20 px | 19 px | 19 px | Fraunces 700 | 106 % |
-| Brand | 21 px | 21 px | 18 px | Fraunces 700 | 106 % |
+| Display (cover title) | 70 px | 56 px | 40 px | Bricolage Grotesque 700 | 106 % |
+| Display screen title | 60 px | 51 px | 42 px | Bricolage Grotesque 700 | 106 % |
+| Title | 30 px | 27 px | 25 px | Bricolage Grotesque 700 | 106 % |
+| Subtitle | 20 px | 19 px | 19 px | Bricolage Grotesque 700 | 106 % |
+| Brand | 21 px | 21 px | 18 px | Bricolage Grotesque 700 | 106 % |
 | Lead | 17 px | 16 px | 15 px | DM Sans 400 | 136 % |
 | Body | 15 px | 15 px | 15 px | DM Sans 400 | 136 % |
 | Body strong | 16 px | 16 px | 16 px | DM Sans 700 | 136 % |
@@ -105,8 +104,8 @@ Fonts are bundled locally through `@fontsource` packages (no runtime Google Font
 - **Eyebrow**: rust mono uppercase `01 / THE CLUBHOUSE` etc.
 - **Buttons**: paper background + 1 px ink border (`secondary`), rust background + paper text (`primary`), 44 px min height, bold 14 px DM Sans; hard offset shadow.
 - **Card**: paper background, 1 px ink border, hard 4 px shadow (largest cards), 23–24 px padding.
-- **Margin note**: moss-100 background, 1 px ink border, mono eyebrow, Fraunces title, rule, Caveat handwritten line.
-- **Invite ticket**: butter background, 1 px ink border, mono red eyebrow, giant Fraunces room code, copy buttons, split by printed rule, primary Start, secondary ready toggle.
+- **Margin note**: moss-100 background, 1 px ink border, mono eyebrow, Bricolage Grotesque title, rule, Caveat handwritten line.
+- **Invite ticket**: butter background, 1 px ink border, mono red eyebrow, giant Bricolage Grotesque room code, copy buttons, split by printed rule, primary Start, secondary ready toggle.
 - **Badges**: mono 9–10 px uppercase, bordered paper pill (radius 2) or ochre fill for timers/counters.
 - **Step tracker**: N segments (rail sand-300, done moss-800, active rust-600), label below each segment in mono 9 px.
 - **Seat insignia**: 32 px (desktop) squares of 7 px radius with pastel tints and ink glyph marks (✣ ◈ ✿ ✦ ✷ ◇); third seat peach tint, fifth/fourth sand/ochre variations.
@@ -115,4 +114,4 @@ Fonts are bundled locally through `@fontsource` packages (no runtime Google Font
 
 - All values come from the Figma frames; no value was invented where the audit had data. Additional neutral alphas (e.g. hover tints) use `color-mix` over audited tokens.
 - Files/asset export: the cover illustration panel was exported from Figma node `1:31` (`Printed cover plate`) as `cover-plate.png` (578×558, local asset). The folded page glyph is drawn inline as SVG from the Figma vector geometry (node `1:7`).
-- Fonts: the Figma file uses variable Fraunces with `SOFT 0, WONK 1`; the bundled `Fraunces Variable` supports `wght`/`opsz`/`SOFT`/`WONK` axes, exposed through `font-variation-settings`.
+- Fonts: display/UI uses Bricolage Grotesque Variable (variable wght/opsz/wdth axes); Fraunces was replaced per product direction.

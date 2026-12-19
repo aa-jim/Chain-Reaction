@@ -14,7 +14,6 @@
   line-height: 1.06;
   letter-spacing: -0.022em;
   color: var(--color-ink);
-  font-variation-settings: 'SOFT' 0, 'WONK' 1;
   text-shadow: var(--shadow-title);
   overflow-wrap: anywhere;
 }
@@ -127,7 +126,6 @@
   line-height: 1.13;
   letter-spacing: -0.012em;
   color: var(--color-ink);
-  font-variation-settings: 'SOFT' 0, 'WONK' 1;
 }
 
 .fineTitleScoring {
