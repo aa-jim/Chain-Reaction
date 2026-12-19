@@ -3,9 +3,11 @@
 }
 
 .emptyCard {
+  margin-top: 20px;
   padding: 22px;
   background: var(--color-paper);
   border: var(--border);
+  border-radius: var(--radius-lg);
   font-size: var(--text-lead);
   color: var(--color-ink);
 }
@@ -13,7 +15,7 @@
 /* --- Controls ------------------------------------------------------------ */
 
 .controls {
-  margin-top: 20px;
+  margin-top: 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -29,12 +31,28 @@
 }
 
 .navBtn {
-  width: 36px;
-  min-height: 36px;
+  width: 40px;
+  min-height: 40px;
   padding: 0;
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1;
   box-shadow: none;
+}
+
+.pickerWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.pickerBtn {
+  min-height: 40px;
+  padding: 0 16px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  box-shadow: none;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .navBtn:hover:not(:disabled),
@@ -49,83 +67,69 @@
   box-shadow: none;
 }
 
-.pickerWrap {
-  position: relative;
-  min-width: 0;
-}
-
-.pickerBtn {
-  min-height: 36px;
-  padding: 0 14px;
-  font-size: 13px;
-  box-shadow: none;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .pickerPanel {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   left: 0;
-  z-index: 25;
-  width: 270px;
-  max-width: calc(100vw - 40px);
+  z-index: 30;
+  width: 332px;
+  max-width: calc(100vw - 32px);
   background: var(--color-paper);
   border: var(--border);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-hard-sm);
-  padding: 12px;
+  padding: 12px 14px 14px;
 }
 
 .pickerEyebrow {
   font-family: var(--font-mono);
   font-weight: 500;
-  font-size: var(--text-mono);
+  font-size: var(--text-mono-sm);
   letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
-  color: var(--color-muted);
-  margin-bottom: 8px;
+  color: var(--color-accent);
+  line-height: 1.4;
+  margin-bottom: 10px;
 }
 
 .pickerList {
   display: grid;
-  gap: 2px;
+  gap: 8px;
 }
 
 .pickerItem {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: center;
+  gap: 6px;
   width: 100%;
-  padding: 7px 8px;
-  border: 1px solid transparent;
-  background: transparent;
+  min-height: 38px;
+  padding: 5px 12px;
+  background: var(--color-paper-bright);
+  border: var(--border);
+  border-radius: var(--radius-pill);
   font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 1.35;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.3;
   color: var(--color-ink);
-  text-align: left;
+  text-align: center;
   cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease);
 }
 
 .pickerItem:hover {
   background: var(--color-bg);
 }
 
-.pickerItemActive {
-  background: var(--color-selected-bg);
-  border-color: var(--color-leaf);
-  font-weight: 700;
-}
-
+.pickerItemActive,
 .pickerItemActive:hover {
   background: var(--color-selected-bg);
 }
 
 .actionBtn {
-  min-height: 40px;
-  padding: 0 18px;
+  min-height: 42px;
+  padding: 0 22px;
   box-shadow: var(--shadow-hard-sm);
 }
 
@@ -136,7 +140,7 @@
   display: grid;
   grid-auto-flow: column;
   grid-template-columns: repeat(var(--reveal-cols, 3), minmax(0, 1fr));
-  grid-template-rows: auto auto;
+  grid-template-rows: repeat(2, auto);
   gap: 10px;
   align-items: stretch;
 }
@@ -145,10 +149,11 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 14px 16px 12px;
+  gap: 6px;
+  padding: 11px 13px 10px;
   background: var(--color-paper);
   border: var(--border);
+  border-radius: var(--radius-md);
 }
 
 .entryLast {
@@ -183,14 +188,14 @@
 }
 
 .entryDrawing.entryDrawing {
+  flex: none;
+  width: 100%;
+  max-width: 198px;
+  height: auto;
   border: none;
-  background-color: transparent;
-  height: clamp(108px, 9.2vw, 132px);
-  width: auto;
-  max-width: 100%;
-  aspect-ratio: 3 / 2;
-  align-self: center;
-  margin: 0 auto;
+  border-radius: 2px;
+  box-shadow: none;
+  margin: 2px auto 0;
 }
 
 .entryAuthor {
@@ -202,61 +207,71 @@
   color: var(--color-muted);
 }
 
-.pageFooter {
-  margin-top: 12px;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: var(--text-mono);
-  letter-spacing: 0.05em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
-
 /* --- Responsive ---------------------------------------------------------- */
 
 @media (max-width: 1024px) {
   .cards {
-    grid-auto-flow: row;
+    grid-auto-flow: column;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: none;
+    grid-template-rows: repeat(var(--reveal-rows, 3), auto);
   }
 }
 
 @media (max-width: 600px) {
   .controls {
-    margin-top: 16px;
+    margin-top: 14px;
     gap: 10px;
   }
 
   .navGroup {
-    gap: 4px;
+    gap: 5px;
+  }
+
+  .navBtn {
+    width: 38px;
+    min-height: 38px;
+    font-size: 17px;
   }
 
   .pickerBtn {
-    padding: 0 10px;
-    font-size: 12px;
+    min-height: 38px;
+    padding: 0 13px;
+    font-size: 12.5px;
+  }
+
+  .pickerPanel {
+    width: min(300px, calc(100vw - 32px));
+    padding: 11px 12px 12px;
+  }
+
+  .pickerItem {
+    min-height: 38px;
+    font-size: 12.5px;
   }
 
   .actionBtn {
-    flex: 1 1 auto;
-  }
-
-  .actionBtn:global(.btn) {
-    min-height: 42px;
+    width: 100%;
+    min-height: 44px;
   }
 
   .cards {
     margin-top: 12px;
+    grid-auto-flow: row;
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
     gap: 10px;
   }
 
   .entryCard {
-    padding: 12px 14px 10px;
+    padding: 11px 13px 10px;
+    border-radius: var(--radius-md);
   }
 
   .entryText {
     font-size: var(--text-hand);
+  }
+
+  .entryDrawing.entryDrawing {
+    max-width: 280px;
   }
 }

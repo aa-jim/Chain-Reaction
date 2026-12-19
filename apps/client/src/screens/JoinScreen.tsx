@@ -1,20 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { NAME_MAX_LENGTH, ROOM_CODE_LENGTH, roomCodeSchema } from '@exquisite-chain/shared-types';
-import {
-  Button,
-  MarginNote,
-  RulesButton,
-  ScreenHeader,
-  SiteChrome,
-  cx,
-} from '../components/ui';
+import { Button, RulesButton, ScreenHeader, SiteChrome, cx } from '../components/ui';
 import ui from '../components/ui.module.css';
 import { strings } from '../content/strings';
 import { getSocket } from '../lib/socket';
 import { saveSession } from '../session/storage';
 import form from './FormScreen.module.css';
-import styles from './FormScreen.module.css';
 
 interface JoinErrors {
   code?: string;
@@ -90,8 +82,9 @@ export function JoinScreen(): JSX.Element {
 
   return (
     <SiteChrome meta={{ kind: 'tagline' }} right={<RulesButton />} index={strings.screens.join}>
-      <ScreenHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
-      <div className={cx(ui.split, styles.splitSpace)}>
+      <ScreenHeader title={copy.title} />
+
+      <div className={form.wrap}>
         <section className={cx(ui.card, form.card)} aria-label={copy.title}>
           <form className={form.form} onSubmit={submit} noValidate>
             {errors.general ? (
@@ -101,13 +94,13 @@ export function JoinScreen(): JSX.Element {
             ) : null}
 
             <div className={ui.field}>
-              <label className={cx(ui.fieldLabel, ui.fieldLabelMono)} htmlFor="join-code">
+              <label className={ui.fieldLabel} htmlFor="join-code">
                 {copy.codeLabel}
               </label>
               <input
                 id="join-code"
                 name="code"
-                className={cx(ui.input, errors.code && ui.inputError, styles.codeInput)}
+                className={cx(ui.input, errors.code && ui.inputError, form.codeInput)}
                 type="text"
                 value={code}
                 maxLength={ROOM_CODE_LENGTH}
@@ -119,15 +112,12 @@ export function JoinScreen(): JSX.Element {
                 inputMode="text"
                 autoFocus={!initialCode}
                 aria-invalid={Boolean(errors.code)}
-                aria-describedby={errors.code ? 'join-code-helper join-code-error' : 'join-code-helper'}
+                aria-describedby={errors.code ? 'join-code-error' : undefined}
                 onChange={(event) => {
                   setCode(sanitizeCodeInput(event.target.value));
                   if (errors.code || errors.general) setErrors((prev) => ({ ...prev, code: undefined, general: undefined }));
                 }}
               />
-              <p id="join-code-helper" className={ui.helperText}>
-                {errors.code ? '' : copy.codeHelper}
-              </p>
               {errors.code ? (
                 <p id="join-code-error" className={ui.errorText} role="alert">
                   {errors.code}
@@ -151,15 +141,12 @@ export function JoinScreen(): JSX.Element {
                 autoCapitalize="words"
                 autoFocus={Boolean(initialCode)}
                 aria-invalid={Boolean(errors.name)}
-                aria-describedby={errors.name ? 'join-name-helper join-name-error' : 'join-name-helper'}
+                aria-describedby={errors.name ? 'join-name-error' : undefined}
                 onChange={(event) => {
                   setName(event.target.value);
                   if (errors.name || errors.general) setErrors((prev) => ({ ...prev, name: undefined, general: undefined }));
                 }}
               />
-              <p id="join-name-helper" className={ui.helperText}>
-                {copy.nameHelper}
-              </p>
               {errors.name ? (
                 <p id="join-name-error" className={ui.errorText} role="alert">
                   {errors.name}
@@ -171,19 +158,12 @@ export function JoinScreen(): JSX.Element {
               <Button type="submit" variant="primary" className={form.primary} disabled={busy}>
                 {busy ? copy.busy : copy.submit}
               </Button>
-              <Link to="/" className={cx(ui.btn, ui.btnSecondary, form.secondary)}>
+              <Link to="/" className={cx(ui.btn, ui.btnSecondary, ui.btnMd, form.secondary)}>
                 {copy.back}
               </Link>
             </div>
           </form>
         </section>
-        <MarginNote
-          eyebrow={copy.marginEyebrow}
-          title={copy.marginTitle}
-          body={copy.marginBody}
-          note={copy.marginNote}
-          className={styles.margin}
-        />
       </div>
     </SiteChrome>
   );

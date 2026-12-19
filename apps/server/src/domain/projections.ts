@@ -20,7 +20,7 @@ import {
 import {
   buildVotingCandidates,
   countCompletedBallots,
-  eligibleVoterSeats,
+  votingParticipantSeats,
 } from './voting.js';
 
 function clone<T>(value: T): T {
@@ -52,7 +52,7 @@ export function toRoomState(room: AuthoritativeRoom): RoomState {
     hostPlayerId: room.hostPlayerId,
     progress: {
       submittedCount: inStepPhase ? countSubmittedAtStep(room.pages, room.stepIndex) : engaged ? room.totalSteps : 0,
-      totalPlayers: engaged ? (room.phase === 'voting' || room.phase === 'scoring' ? eligibleVoterSeats(room).length : room.totalSteps) : room.players.length,
+      totalPlayers: engaged ? (room.phase === 'voting' || room.phase === 'scoring' ? votingParticipantSeats(room).length : room.totalSteps) : room.players.length,
       ballotsReceived: room.phase === 'voting' || room.phase === 'scoring' ? countCompletedBallots(room) : 0,
     },
     round: room.round,

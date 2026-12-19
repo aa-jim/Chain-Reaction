@@ -6,7 +6,7 @@ import {
   type RoomState,
   type ScoringResult,
 } from '@exquisite-chain/shared-types';
-import { Badge, Button, Eyebrow, ScreenHeader, SeatInsignia, cx } from '../components/ui';
+import { Badge, Button, ScreenHeader, SeatInsignia, cx } from '../components/ui';
 import { strings } from '../content/strings';
 import styles from './LeaderboardScreen.module.css';
 
@@ -86,12 +86,11 @@ export function LeaderboardScreen({
 
   return (
     <>
-      <ScreenHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+      <ScreenHeader title={copy.title} />
 
       {!isHost ? (
         <section className={styles.nextRound} aria-label={copy.nextRoundEyebrow}>
-          <Eyebrow className={styles.nextRoundEyebrow}>{copy.nextRoundEyebrow}</Eyebrow>
-          <p className={styles.nextRoundBody}>{copy.nextRoundBody}</p>
+          <p className={styles.nextRoundEyebrow}>{copy.nextRoundEyebrow}</p>
         </section>
       ) : null}
 
@@ -124,9 +123,7 @@ export function LeaderboardScreen({
         </section>
 
         <aside className={styles.tickets} aria-label={copy.awardTickets}>
-          <Eyebrow tone="muted" className={styles.ticketsEyebrow}>
-            {copy.awardTickets}
-          </Eyebrow>
+          <p className={styles.ticketsEyebrow}>{copy.awardTickets}</p>
           <ul className={styles.awardList}>
             {awards.map((award) => (
               <li key={award.category} className={styles.award}>
@@ -136,11 +133,7 @@ export function LeaderboardScreen({
                     {award.awardee}
                   </p>
                 </div>
-                {award.chip ? (
-                  <Badge tone="paper" className={styles.awardChip}>
-                    {award.chip}
-                  </Badge>
-                ) : null}
+                {award.chip ? <Badge className={styles.awardChip}>{award.chip}</Badge> : null}
               </li>
             ))}
           </ul>

@@ -11,8 +11,10 @@
   },
   "dependencies": {
     "@exquisite-chain/shared-types": "*",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource-variable/caveat": "^5.3.1",
     "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource/barlow-condensed": "^5.3.1",
     "@fontsource/dm-mono": "^5.3.1",
     "@fontsource/dm-sans": "^5.3.1",
     "react": "^18.3.1",

@@ -1,20 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { NAME_MAX_LENGTH } from '@exquisite-chain/shared-types';
-import {
-  Button,
-  MarginNote,
-  RulesButton,
-  ScreenHeader,
-  SiteChrome,
-  cx,
-} from '../components/ui';
+import { Button, RulesButton, ScreenHeader, SiteChrome, cx } from '../components/ui';
 import ui from '../components/ui.module.css';
 import { strings } from '../content/strings';
 import { getSocket } from '../lib/socket';
 import { saveSession } from '../session/storage';
 import form from './FormScreen.module.css';
-import styles from './FormScreen.module.css';
 
 export function CreateScreen(): JSX.Element {
   const copy = strings.create;
@@ -56,8 +48,9 @@ export function CreateScreen(): JSX.Element {
 
   return (
     <SiteChrome meta={{ kind: 'tagline' }} right={<RulesButton />} index={strings.screens.create}>
-      <ScreenHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
-      <div className={cx(ui.split, styles.splitSpace)}>
+      <ScreenHeader title={copy.title} />
+
+      <div className={form.wrap}>
         <section className={cx(ui.card, form.card)} aria-label={copy.title}>
           <form className={form.form} onSubmit={submit} noValidate>
             <div className={ui.field}>
@@ -76,44 +69,35 @@ export function CreateScreen(): JSX.Element {
                 autoCapitalize="words"
                 autoFocus
                 aria-invalid={showEmptyError}
-                aria-describedby={error ? 'create-name-helper create-name-error' : 'create-name-helper'}
+                aria-describedby={error ? 'create-name-error' : undefined}
                 onChange={(event) => {
                   setName(event.target.value);
                   if (showEmptyError && event.target.value.trim()) setShowEmptyError(false);
                   if (serverError) setServerError(null);
                 }}
               />
-              <p id="create-name-helper" className={ui.helperText}>
-                {copy.nameHelper}
-              </p>
               {error ? (
                 <p id="create-name-error" className={ui.errorText} role="alert">
                   {error}
                 </p>
               ) : null}
             </div>
+
             <div className={form.actions}>
               <Button
                 type="submit"
                 variant="primary"
                 className={form.primary}
-                disabled={busy}
+                disabled={busy || showEmptyError}
               >
                 {busy ? copy.busy : copy.submit}
               </Button>
-              <Link to="/" className={cx(ui.btn, ui.btnSecondary, form.secondary)}>
+              <Link to="/" className={cx(ui.btn, ui.btnSecondary, ui.btnMd, form.secondary)}>
                 {copy.back}
               </Link>
             </div>
           </form>
         </section>
-        <MarginNote
-          eyebrow={copy.marginEyebrow}
-          title={copy.marginTitle}
-          body={copy.marginBody}
-          note={copy.marginNote}
-          className={styles.margin}
-        />
       </div>
     </SiteChrome>
   );

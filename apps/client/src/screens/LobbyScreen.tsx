@@ -106,12 +106,12 @@ export function LobbyScreen({ room, me, isHost, onReady, onStart }: LobbyScreenP
 
   return (
     <>
-      <ScreenHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
+      <ScreenHeader title={copy.title} lead={copy.lead} />
       <div className={cx(ui.split, styles.split)}>
         <section className={styles.tableCard} aria-label={copy.tableLabel}>
           <div className={styles.tableHead}>
             <span className={styles.tableLabel}>{copy.tableLabel}</span>
-            <Badge tone="paper">{copy.seats(total, room.maxPlayers)}</Badge>
+            <Badge tone="moss">{copy.seats(total, room.maxPlayers)}</Badge>
           </div>
           <ul className={styles.rows}>
             {seats.map((seat) => {
@@ -149,7 +149,7 @@ export function LobbyScreen({ room, me, isHost, onReady, onStart }: LobbyScreenP
                   ) : ready ? (
                     <Badge tone="moss">{common.ready}</Badge>
                   ) : (
-                    <Badge tone="paper" className={styles.badgeOpen}>
+                    <Badge tone="ochre" className={styles.badgeNotReady}>
                       {common.notReady}
                     </Badge>
                   )}
@@ -164,7 +164,6 @@ export function LobbyScreen({ room, me, isHost, onReady, onStart }: LobbyScreenP
           <p className={styles.code} data-testid="room-code">
             {room.code}
           </p>
-          <p className={styles.ticketDesc}>{copy.inviteDesc}</p>
 
           <div className={styles.copyArea} aria-live="polite">
             {copied ? (
@@ -221,7 +220,7 @@ export function LobbyScreen({ room, me, isHost, onReady, onStart }: LobbyScreenP
             </Button>
           )}
           <Button
-            variant="secondary"
+            variant={me.ready ? 'secondary' : 'primary'}
             block
             className={styles.readyBtn}
             onClick={() => void toggleReady()}

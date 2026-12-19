@@ -1,5 +1,6 @@
 import {
   VOTING_CATEGORIES,
+  type Ballot,
   type DrawingPayload,
   type DrawingCandidate,
   type Entry,
@@ -108,6 +109,13 @@ export function isEligibleBallotTarget(
   }
 }
 
+/** Every seat in the round rotation — all of them must have a vote recorded
+ *  (manual or auto-passed) before voting can complete. */
+export function votingParticipantSeats(room: AuthoritativeRoom): number[] {
+  return room.players.map((player) => player.seat).sort((a, b) => a - b);
+}
+
+/** Seats that can actively cast a vote (connected and not yet left). */
 export function eligibleVoterSeats(room: AuthoritativeRoom): number[] {
   return room.players
     .filter((player) => !player.left)
@@ -126,7 +134,7 @@ export function isBallotComplete(room: AuthoritativeRoom, seat: number): boolean
 }
 
 export function countCompletedBallots(room: AuthoritativeRoom): number {
-  return eligibleVoterSeats(room).filter((seat) => isBallotComplete(room, seat)).length;
+  return votingParticipantSeats(room).filter((seat) => isBallotComplete(room, seat)).length;
 }
 
 export function votingStatusForSeat(room: AuthoritativeRoom, seat: number): VotingSubmitted {
@@ -135,11 +143,64 @@ export function votingStatusForSeat(room: AuthoritativeRoom, seat: number): Voti
     submittedCategories,
     complete: submittedCategories.length === VOTING_CATEGORIES.length,
     ballotsReceived: countCompletedBallots(room),
-    totalPlayers: eligibleVoterSeats(room).length,
+    totalPlayers: votingParticipantSeats(room).length,
   };
 }
 
 export function allEligibleVotersComplete(room: AuthoritativeRoom): boolean {
-  const seats = eligibleVoterSeats(room);
+  const seats = votingParticipantSeats(room);
   return seats.length > 0 && seats.every((seat) => isBallotComplete(room, seat));
+}
+
+/**
+ * Generates auto-pass ballots for every unsubmitted category for a given seat.
+ * Picks the first eligible candidate deterministically so a disconnected or
+ * departed player's votes are still recorded instead of missing entirely.
+ */
+export function autoPassBallotsForSeat(
+  room: AuthoritativeRoom,
+  seat: number,
+): Ballot[] {
+  const candidates = buildVotingCandidates(room, seat);
+  const existing = new Set(
+    room.ballots
+      .filter((b) => b.voterSeat === seat)
+      .map((b) => b.category),
+  );
+
+  const ballots: Ballot[] = [];
+
+  for (const category of VOTING_CATEGORIES) {
+    if (existing.has(category)) continue;
+
+    let targetPageId: string;
+    let targetEntryStep: number | undefined;
+
+    if (category === 'funniest_page' || category === 'unexpected_transformation') {
+      const page = candidates[category][0];
+      if (!page) continue;
+      targetPageId = page.pageId;
+    } else if (category === 'funniest_drawing') {
+      const drawing = candidates.funniest_drawing[0];
+      if (!drawing) continue;
+      targetPageId = drawing.pageId;
+      targetEntryStep = drawing.entryStep;
+    } else if (category === 'funniest_interpretation') {
+      const interpretation = candidates.funniest_interpretation[0];
+      if (!interpretation) continue;
+      targetPageId = interpretation.pageId;
+      targetEntryStep = interpretation.entryStep;
+    } else {
+      continue;
+    }
+
+    ballots.push({
+      voterSeat: seat,
+      category,
+      targetPageId,
+      ...(targetEntryStep !== undefined ? { targetEntryStep } : {}),
+    });
+  }
+
+  return ballots;
 }
