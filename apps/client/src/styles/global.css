@@ -14,7 +14,11 @@ body,
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  background-color: var(--color-bg);
+  background-image: url('../assets/texture.png');
+  background-size: 1224px 765px;
+  background-position: top left;
+  background-repeat: repeat;
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-body);
@@ -43,7 +47,7 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 a:focus-visible {
-  outline: 3px solid var(--color-focus);
+  outline: 3px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
 

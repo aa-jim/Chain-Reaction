@@ -1,5 +1,4 @@
 import { Button, Eyebrow, cx } from '../components/ui';
-import ui from '../components/ui.module.css';
 import { strings } from '../content/strings';
 import styles from './HowToPlay.module.css';
 
@@ -27,7 +26,6 @@ export function HowToPlayContent({
         <Heading id={titleId} className={styles.title}>
           {copy.title}
         </Heading>
-        <p className={styles.lead}>{copy.lead}</p>
       </header>
 
       <div className={cx(styles.grid, compact && styles.gridCompact)}>
@@ -45,14 +43,14 @@ export function HowToPlayContent({
           ))}
         </ol>
 
-        <aside className={cx(ui.marginNote, styles.finePrint)}>
+        <aside className={styles.finePrint}>
           <Eyebrow tone="leaf" className={styles.fineEyebrow}>
             {copy.finePrintEyebrow}
           </Eyebrow>
           <h3 className={styles.fineTitle}>{copy.playersTitle}</h3>
           <p className={styles.fineText}>{copy.playersBody}</p>
           <hr className={styles.fineRule} />
-          <h3 className={styles.fineTitle}>{copy.scoringTitle}</h3>
+          <h3 className={cx(styles.fineTitle, styles.fineTitleScoring)}>{copy.scoringTitle}</h3>
           <p className={styles.fineText}>{copy.scoringBody}</p>
         </aside>
       </div>

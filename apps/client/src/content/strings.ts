@@ -1,6 +1,7 @@
 /**
  * Single source of user-facing copy.
- * Ship name: "Chain Reaction" (working title during design was "Exquisite Chain").
+ * Visual and copy details follow the redesigned Figma file (nTUjLnYu80vcNNtxW5epdF).
+ * Ship name: "Chain Reaction".
  */
 
 function pad2(value: number): string {
@@ -11,14 +12,11 @@ export const strings = {
   brand: {
     name: 'Chain Reaction',
     tagline: 'THE FOLD-AND-PASS PARTY GAME',
-    volume: 'VOL. 01',
-    imprint: 'CHAIN REACTION  /  VOL. 01',
-    footerFlow: 'WRITE  →  DRAW  →  GUESS',
     printMarkLabel: 'Chain Reaction',
   },
 
   common: {
-    rules: 'Rules ↗',
+    rules: 'Rules',
     rulesAria: 'How to play',
     roomMenu: 'Room ▾',
     roomMenuClose: 'Close room menu',
@@ -68,62 +66,47 @@ export const strings = {
   },
 
   cover: {
-    volBadge: '[VOL. 01]',
-    kicker: 'A FOLD-AND-PASS GAME',
     tagline: 'Good stories go sideways.',
-    body: 'Write a line. Pass the page. Draw what you get. Unfold the ridiculous results together.',
-    create: 'Create a room',
-    join: 'Join a room',
-    note: '4–6 FRIENDS  /  NO ACCOUNT NEEDED',
-    plateAlt:
-      'An illustrated folded page passing between two hands, showing a frog chef, a UFO and a birthday cake, with a red pencil below',
+    hostKicker: 'HOST',
+    hostCta: 'Create room',
+    hostNote: '4–6 friends',
+    playerKicker: 'PLAYER',
+    playerCta: 'Join a room',
+    playerNote: 'Already have a code',
+    accordionAlt:
+      'A folded accordion of four illustrated pages: a frog chef in a toque and neckerchief, a note saying “The chef baked a cake for the moon.”, a slice of cake on a plate, and a note saying “One bite and the whole room floated!”',
+    movesLabel: 'HOW TO PLAY',
     moves: [
       { no: '01', title: 'Write', text: 'Start with a strange sentence.' },
       { no: '02', title: 'Pass', text: 'Only the last entry stays visible.' },
       { no: '03', title: 'Unfold', text: 'See how far the story wandered.' },
     ],
-    movesLabel: 'How a round works',
   },
 
   create: {
-    eyebrow: '01 / THE CLUBHOUSE',
     title: 'Open a sketchbook.',
-    lead: 'Give yourself a name, then invite your friends in.',
     nameLabel: 'Display name',
-    namePlaceholder: 'Mina',
+    namePlaceholder: 'Jim',
     namePlaceholderError: 'Enter your name',
-    nameHelper: 'This name appears on your seat and in the reveal.',
     nameError: 'Enter a display name to create your room.',
     submit: 'Create room →',
     back: '← Back to cover',
-    marginEyebrow: 'FROM THE MARGIN',
-    marginTitle: 'A table for 4–6.',
-    marginBody: 'You’ll get a room code and an invite link. No account, no downloads.',
-    marginNote: 'The weirder the better.',
     busy: 'Opening…',
     genericError: 'Couldn’t open a room right now. Try again.',
   },
 
   join: {
-    eyebrow: '01 / THE CLUBHOUSE',
     title: 'Find your table.',
-    lead: 'Enter the code your host shared with you.',
     codeLabel: 'Room code',
     codePlaceholder: 'FOXB12',
-    codeHelper: 'Your host can copy this from the lobby.',
     codeError: 'This code doesn’t look right. Check it with your host.',
     nameLabel: 'Display name',
-    namePlaceholder: 'Pip',
-    nameHelper: 'This name appears on your seat and in the reveal.',
+    namePlaceholder: 'a a jim',
     nameErrorEmpty: 'Enter a display name to join your room.',
     nameErrorLong: 'Keep your name to 20 characters.',
+    emptyError: 'Enter a room code and display name to join.',
     submit: 'Join room →',
     back: '← Back to cover',
-    marginEyebrow: 'FROM THE MARGIN',
-    marginTitle: 'Save your seat.',
-    marginBody:
-      'If you refresh or drop out briefly, come back in the same browser to resume your seat.',
-    marginNote: 'The weirder the better.',
     busy: 'Joining…',
     genericError: 'Couldn’t join that room. Try again.',
     errors: {
@@ -134,13 +117,11 @@ export const strings = {
   },
 
   lobby: {
-    eyebrow: '01 / THE CLUBHOUSE',
     title: 'Pull up a chair.',
-    lead: 'Share the invite. The host starts when at least four players are connected and everyone is ready.',
+    lead: 'Start when at least four players are connected and everyone is ready.',
     tableLabel: 'THE TABLE',
     seats: (count: number, max: number) => `${count} / ${max} SEATS`,
     inviteEyebrow: 'INVITE TICKET',
-    inviteDesc: 'Send the code or copy a direct invite link.',
     copyCode: 'Copy code',
     copyLink: 'Copy link',
     copyCodeDone: (code: string) => `✓ ${code} copied`,
@@ -172,8 +153,7 @@ export const strings = {
       interpretation: 'GUESS',
     },
     stepHeader: {
-      sentence: '02 / THE FIRST LINE',
-      chain: '03 / THE CHAIN',
+      chain: 'HOW A TURN UNFOLDS',
     },
     timerLabel: 'Time left this turn',
     warning: {
@@ -187,16 +167,9 @@ export const strings = {
 
     write: {
       title: 'Write the first line.',
-      lead: 'Start with a scene that will be fun for someone else to draw.',
       fieldLabel: 'YOUR OPENING SENTENCE',
-      placeholder: 'e.g. A frog chef delivers a cake by UFO.',
-      helper: 'One odd scene is plenty.',
+      placeholder: 'A frog chef delivers a birthday cake by UFO.',
       characters: (count: number) => `${count} characters`,
-      marginTurn: (turn: number, total: number) => `TURN ${pad2(turn)} / ${pad2(total)}`,
-      marginTitle: 'Start weird.',
-      marginBody:
-        'Give the next player something concrete to draw: a character, an action, a place.',
-      marginNote: 'A frog chef is a start.',
       errorEmpty: 'Write a line to pass the page.',
       errorTooLong: 'Keep your line to 160 characters or fewer.',
       errorGeneric: 'Couldn’t fold and pass. Try again.',
@@ -204,16 +177,12 @@ export const strings = {
 
     draw: {
       title: 'Draw what you read.',
-      lead: 'Turn the last sentence into a picture. No letters, just marks.',
       previousLabel: 'THE ONLY VISIBLE ENTRY',
       previousFallback: 'Opening page',
-      foldedNote: 'The rest of this page stays folded until the reveal.',
-      handNote: 'No words on the drawing.',
       brushButton: (width: number) => `Brush · ${width} px ▾`,
       brushButtonPhone: 'Brush ▾',
       inkButton: (color: string) => `Ink · ${color} ▾`,
       inkButtonPhone: 'Ink ▾',
-      brushMenuLabel: 'Brush size',
       sizeLabel: (width: number) => `${width} px`,
       undo: '↶ Undo',
       redo: '↷ Redo',
@@ -221,7 +190,6 @@ export const strings = {
       undoShort: 'Undo',
       redoShort: 'Redo',
       clearShort: 'Clear',
-      status: (width: number, color: string) => `FREEHAND  /  ${width} PX  /  ${color.toUpperCase()}`,
       canvasLabel: 'Drawing canvas. Draw what the last sentence says.',
       brushTitle: 'BRUSH SIZE',
       brushHeading: 'Make a mark.',
@@ -256,12 +224,10 @@ export const strings = {
 
     interpret: {
       title: 'What did they draw?',
-      lead: 'Describe only the picture on this page. No peeking at earlier turns.',
       previousLabel: 'THE ONLY VISIBLE ENTRY',
       blankDrawing: 'A blank page was passed.',
       fieldLabel: 'YOUR INTERPRETATION',
       placeholder: 'Describe what you see.',
-      helper: 'Describe what you see.',
       characters: (count: number) => `${count} characters`,
       errorEmpty: 'Describe what you see to pass the page.',
       errorTooLong: 'Keep your guess to 160 characters or fewer.',
@@ -300,9 +266,7 @@ export const strings = {
   },
 
   reveal: {
-    eyebrow: '04 / THE UNFOLDING',
     title: 'Look what happened.',
-    lead: 'The folds are open. Browse everyone’s pages before you vote.',
     pickerLabel: (name: string) => `${name}’s page`,
     pickerButton: (name: string, index: number, total: number) =>
       `${name}’s page · ${index} / ${total} ▾`,
@@ -333,10 +297,8 @@ export const strings = {
   },
 
   ballot: {
-    eyebrow: '05 / THE BALLOT',
     counter: (current: number, total: number) => `${current} OF ${total}`,
     title: 'Vote in secret.',
-    lead: 'Choose one entry per award. Nobody sees the results until voting closes.',
     tabs: {
       funniest_page: 'FULL PAGE',
       funniest_drawing: 'DRAWING',
@@ -346,7 +308,6 @@ export const strings = {
     tabAria: (index: number, label: string, locked: boolean) =>
       `${pad2(index + 1)} ${label}${locked ? ', vote locked' : ''}`,
     lockedMark: '✓',
-    ineligibleNote: 'Your own work isn’t eligible.',
     entryHiddenNote: 'Your own entries are hidden from this category.',
     hintChoose: {
       funniest_page: 'Choose an eligible page to continue.',
@@ -359,26 +320,15 @@ export const strings = {
     locking: 'Locking…',
     selected: '✓ Selected',
     choose: 'Choose',
+    yourPage: 'Your page',
     chooseAria: (label: string) => `Choose option ${label}`,
     selectedAria: (label: string) => `Option ${label} selected`,
     points: (points: number) => `+${points} ${points === 1 ? 'PT' : 'PTS'}`,
     meta: {
-      funniest_page: {
-        title: 'Funniest complete page',
-        description: 'Awarded to the person who wrote the opening sentence.',
-      },
-      funniest_drawing: {
-        title: 'Funniest drawing',
-        description: 'The point goes to the artist. Entries are anonymous while you vote.',
-      },
-      funniest_interpretation: {
-        title: 'Funniest interpretation',
-        description: 'The point goes to the person who wrote the guess.',
-      },
-      unexpected_transformation: {
-        title: 'Most unexpected transformation',
-        description: 'The point goes to the opening writer of the page.',
-      },
+      funniest_page: { title: 'Funniest complete page' },
+      funniest_drawing: { title: 'Funniest drawing' },
+      funniest_interpretation: { title: 'Funniest interpretation' },
+      unexpected_transformation: { title: 'Most unexpected transformation' },
     },
     candidate: {
       fromTo: (opening: string, final: string) => `From ${opening} to ${final}.`,
@@ -409,9 +359,7 @@ export const strings = {
   },
 
   leaderboard: {
-    eyebrow: '06 / THE SCORECARD',
     title: 'The ink is dry.',
-    lead: 'The ballots are in. Here’s who made the table laugh hardest.',
     nextRoundEyebrow: 'NEXT ROUND',
     nextRoundBody: 'Your host can start another round with the same room code.',
     finalRank: 'FINAL RANK',
@@ -443,7 +391,6 @@ export const strings = {
   howTo: {
     eyebrow: 'FIELD GUIDE / VOL. 01',
     title: 'How to play.',
-    lead: 'A little telephone. A little drawing. A lot of wrong turns.',
     steps: [
       { no: '01', title: 'Write', text: 'Everyone starts a page with a sentence.' },
       {
@@ -472,6 +419,7 @@ export const strings = {
   },
 
   roomMenu: {
+    eyebrow: (code: string) => `ROOM / ${code}`,
     hostSuffix: ' · host',
     copyLinkDone: '✓ Invite link copied',
     copyLinkFailed: 'Couldn’t copy the link. Copy the room code instead.',

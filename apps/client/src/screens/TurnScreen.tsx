@@ -24,8 +24,6 @@ import {
   Badge,
   Button,
   ConfirmModal,
-  Eyebrow,
-  MarginNote,
   StepTracker,
   TimerBadge,
   cx,
@@ -54,14 +52,10 @@ interface TurnScreenProps {
   submitEntry: (pageId: string, content: EntryContent) => Promise<SubmitEntryOutcome>;
 }
 
-function stepCopy(type: EntryType): { title: string; lead: string } {
-  if (type === 'sentence') return { title: strings.turn.write.title, lead: strings.turn.write.lead };
-  if (type === 'drawing') return { title: strings.turn.draw.title, lead: strings.turn.draw.lead };
-  return { title: strings.turn.interpret.title, lead: strings.turn.interpret.lead };
-}
-
-function headerFor(type: EntryType): string {
-  return type === 'sentence' ? strings.turn.stepHeader.sentence : strings.turn.stepHeader.chain;
+function titleFor(type: EntryType): string {
+  if (type === 'sentence') return strings.turn.write.title;
+  if (type === 'drawing') return strings.turn.draw.title;
+  return strings.turn.interpret.title;
 }
 
 function warningText(type: EntryType): string {
@@ -101,7 +95,6 @@ export function TurnScreen({ room, turnView, now, submitEntry }: TurnScreenProps
         : receipt.submittedCount;
     return (
       <TurnFrame
-        eyebrow={headerFor(receipt.stepType)}
         title={copy.title}
         lead={copy.lead}
         timer={timer}
@@ -118,15 +111,12 @@ export function TurnScreen({ room, turnView, now, submitEntry }: TurnScreenProps
 
   if (turnView.kind === 'task') {
     const assignment = turnView.assignment;
-    const copy = stepCopy(assignment.stepType);
     const remaining = remainingSeconds(room.deadline, now);
     const showWarning =
       room.deadline !== null && remaining > 0 && remaining <= TIMEOUT_WARNING_SECONDS;
     return (
       <TurnFrame
-        eyebrow={headerFor(assignment.stepType)}
-        title={copy.title}
-        lead={copy.lead}
+        title={titleFor(assignment.stepType)}
         timer={<TimerBadge deadline={room.deadline} />}
         warning={
           showWarning ? (
@@ -146,7 +136,6 @@ export function TurnScreen({ room, turnView, now, submitEntry }: TurnScreenProps
           <WriteStep
             key={`${assignment.pageId}:${assignment.stepIndex}:write`}
             assignment={assignment}
-            totalSteps={totalSteps}
             onSubmit={handleSubmit}
           />
         ) : null}
@@ -154,7 +143,6 @@ export function TurnScreen({ room, turnView, now, submitEntry }: TurnScreenProps
           <DrawStep
             key={`${assignment.pageId}:${assignment.stepIndex}:draw`}
             assignment={assignment}
-            totalSteps={totalSteps}
             onSubmit={handleSubmit}
           />
         ) : null}
@@ -171,12 +159,9 @@ export function TurnScreen({ room, turnView, now, submitEntry }: TurnScreenProps
 
   // Waiting for the next assignment (brief gap between steps or reconnect replay).
   const waitingType = stepTypeFor(room.stepIndex);
-  const waitingCopy = stepCopy(waitingType);
   return (
     <TurnFrame
-      eyebrow={headerFor(waitingType)}
-      title={waitingCopy.title}
-      lead={waitingCopy.lead}
+      title={titleFor(waitingType)}
       timer={<TimerBadge deadline={room.deadline} />}
       tracker={
         totalSteps > 0 ? (
@@ -197,25 +182,21 @@ export function TurnScreen({ room, turnView, now, submitEntry }: TurnScreenProps
 }
 
 interface TurnFrameProps {
-  eyebrow: string;
   title: string;
-  lead: string;
+  lead?: string;
   timer?: React.ReactNode;
   warning?: React.ReactNode;
   tracker?: React.ReactNode;
   children: React.ReactNode;
 }
 
-function TurnFrame({ eyebrow, title, lead, timer, warning, tracker, children }: TurnFrameProps): JSX.Element {
+function TurnFrame({ title, lead, timer, warning, tracker, children }: TurnFrameProps): JSX.Element {
   return (
     <div className={styles.turn}>
       <header className={styles.header}>
-        <div className={styles.topRow}>
-          <Eyebrow>{eyebrow}</Eyebrow>
-          {timer ? <div className={styles.timerSlot}>{timer}</div> : null}
-        </div>
+        {timer ? <div className={styles.timerRow}>{timer}</div> : null}
         <h1 className={styles.title}>{title}</h1>
-        <p className={styles.lead}>{lead}</p>
+        {lead ? <p className={styles.lead}>{lead}</p> : null}
         {warning}
         {tracker}
       </header>
@@ -233,7 +214,7 @@ interface StepProps {
   onSubmit: SubmitHandler;
 }
 
-function WriteStep({ assignment, totalSteps, onSubmit }: StepProps & { totalSteps: number }): JSX.Element {
+function WriteStep({ onSubmit }: StepProps): JSX.Element {
   const copy = strings.turn.write;
   const limit = textLimitForStep('sentence');
   const [text, setText] = useState('');
@@ -274,56 +255,44 @@ function WriteStep({ assignment, totalSteps, onSubmit }: StepProps & { totalStep
   };
 
   return (
-    <div className={cx(ui.split, styles.writeGrid)}>
-      <div className={styles.mainCol}>
-        <section className={cx(ui.card, styles.writeCard)}>
-          <label className={cx(ui.fieldLabelMono, styles.fieldLabel)} htmlFor="write-input">
-            {copy.fieldLabel}
-          </label>
-          <div className={cx(styles.paperField, error && styles.paperFieldError)}>
-            <textarea
-              id="write-input"
-              className={cx(styles.handInput, styles.writeInput)}
-              value={text}
-              onChange={(event) => {
-                setText(event.target.value);
-                if (error) setError(null);
-              }}
-              onKeyDown={onKeyDown}
-              placeholder={copy.placeholder}
-              maxLength={limit}
-              rows={5}
-              autoFocus
-              spellCheck
-              aria-invalid={Boolean(error)}
-              aria-describedby="write-helper write-error"
-            />
-          </div>
-          <div className={styles.fieldFoot}>
-            <p id="write-helper" className={ui.helperText}>
-              {copy.helper}
-            </p>
-            <p className={styles.counter}>{copy.characters(text.length)}</p>
-          </div>
-          {error ? (
-            <p id="write-error" className={cx(ui.errorText, styles.stepError)} role="alert">
-              {error}
-            </p>
-          ) : null}
-        </section>
-        <div className={styles.submitRow}>
-          <Button variant="primary" className={styles.passBtn} onClick={() => void submit()} disabled={busy}>
-            {busy ? strings.turn.passing : strings.turn.pass}
-          </Button>
+    <div className={styles.writeCol}>
+      <section className={cx(ui.card, styles.writeCard)}>
+        <label className={cx(ui.fieldLabelMono, styles.fieldLabel)} htmlFor="write-input">
+          {copy.fieldLabel}
+        </label>
+        <div className={cx(styles.paperField, error && styles.paperFieldError)}>
+          <textarea
+            id="write-input"
+            className={cx(styles.handInput, styles.writeInput)}
+            value={text}
+            onChange={(event) => {
+              setText(event.target.value);
+              if (error) setError(null);
+            }}
+            onKeyDown={onKeyDown}
+            placeholder={copy.placeholder}
+            maxLength={limit}
+            rows={7}
+            autoFocus
+            spellCheck
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? 'write-counter write-error' : 'write-counter'}
+          />
         </div>
+        <p id="write-counter" className={styles.counter}>
+          {copy.characters(text.length)}
+        </p>
+        {error ? (
+          <p id="write-error" className={cx(ui.errorText, styles.stepError)} role="alert">
+            {error}
+          </p>
+        ) : null}
+      </section>
+      <div className={styles.submitRow}>
+        <Button variant="primary" className={styles.passBtn} onClick={() => void submit()} disabled={busy}>
+          {busy ? strings.turn.passing : strings.turn.pass}
+        </Button>
       </div>
-      <MarginNote
-        eyebrow={copy.marginTurn(assignment.stepIndex + 1, totalSteps)}
-        title={copy.marginTitle}
-        body={copy.marginBody}
-        note={copy.marginNote}
-        className={styles.marginCard}
-      />
     </div>
   );
 }
@@ -347,10 +316,10 @@ function previousDrawingOf(assignment: TurnAssignment): DrawingPayload {
   return { strokes: [] };
 }
 
-function DrawStep({ assignment, totalSteps, onSubmit }: StepProps & { totalSteps: number }): JSX.Element {
+function DrawStep({ assignment, onSubmit }: StepProps): JSX.Element {
   const copy = strings.turn.draw;
   const common = strings.common;
-  const isPhone = useMediaQuery('(max-width: 600px)');
+  const isCompact = useMediaQuery('(max-width: 600px)');
   const [width, setWidth] = useState<BrushWidth>(() => getBrushPrefs().width);
   const [color, setColor] = useState<InkColor>(() => getBrushPrefs().color);
   const [strokes, setStrokes] = useState<Stroke[]>([]);
@@ -449,16 +418,9 @@ function DrawStep({ assignment, totalSteps, onSubmit }: StepProps & { totalSteps
 
   return (
     <>
-      <div className={cx(ui.split, styles.drawGrid)}>
-        <div className={styles.mainCol}>
-          <div className={styles.phoneOnly}>
-            <div className={styles.phoneNote}>
-              <p className={styles.phoneNoteEyebrow}>{copy.previousLabel}</p>
-              <p className={styles.phoneNoteText}>{previousText}</p>
-            </div>
-          </div>
-
-          <div className={cx(styles.canvasWrap, error && styles.canvasWrapError)}>
+      <div className={styles.drawGrid}>
+        <div className={styles.drawMain}>
+          <div className={styles.canvasWrap}>
             <DrawingCanvas
               strokes={strokes}
               onStroke={addStroke}
@@ -479,7 +441,7 @@ function DrawStep({ assignment, totalSteps, onSubmit }: StepProps & { totalSteps
                 aria-haspopup="dialog"
                 aria-expanded={menu === 'brush'}
               >
-                {isPhone ? copy.brushButtonPhone : copy.brushButton(width)}
+                {isCompact ? copy.brushButtonPhone : copy.brushButton(width)}
               </Button>
               {menu === 'brush' ? (
                 <div className={styles.popover} role="dialog" aria-label={copy.brushTitle}>
@@ -492,27 +454,27 @@ function DrawStep({ assignment, totalSteps, onSubmit }: StepProps & { totalSteps
                         <button
                           key={option}
                           type="button"
-                          className={cx(styles.popRow, active && styles.popRowActive)}
+                          className={cx(styles.brushRow, active && styles.brushRowActive)}
                           aria-pressed={active}
                           aria-label={copy.brushAria(option)}
                           onClick={() => pickWidth(option)}
                         >
+                          <span className={styles.brushRowLabel}>
+                            {active ? `${common.checkMark} ` : ''}
+                            {copy.sizeLabel(option)}
+                          </span>
                           <span className={styles.brushPreview} aria-hidden="true">
-                            <svg width="120" height="20" viewBox="0 0 120 20">
+                            <svg viewBox="0 0 120 16" preserveAspectRatio="none">
                               <line
-                                x1="4"
-                                y1="10"
-                                x2="116"
-                                y2="10"
+                                x1="2"
+                                y1="8"
+                                x2="118"
+                                y2="8"
                                 stroke="currentColor"
                                 strokeWidth={option}
                                 strokeLinecap="round"
                               />
                             </svg>
-                          </span>
-                          <span className={styles.popRowLabel}>
-                            {active ? `${common.checkMark} ` : ''}
-                            {copy.sizeLabel(option)}
                           </span>
                         </button>
                       );
@@ -531,10 +493,10 @@ function DrawStep({ assignment, totalSteps, onSubmit }: StepProps & { totalSteps
                 aria-haspopup="dialog"
                 aria-expanded={menu === 'ink'}
               >
-                {isPhone ? copy.inkButtonPhone : copy.inkButton(copy.colorDisplay[color] ?? color)}
+                {isCompact ? copy.inkButtonPhone : copy.inkButton(copy.colorDisplay[color] ?? color)}
               </Button>
               {menu === 'ink' ? (
-                <div className={styles.popover} role="dialog" aria-label={copy.inkTitle}>
+                <div className={cx(styles.popover, styles.inkPopover)} role="dialog" aria-label={copy.inkTitle}>
                   <p className={styles.popEyebrow}>{copy.inkTitle}</p>
                   <div className={cx(styles.popList, styles.inkList)}>
                     {INK_COLORS.map((option) => {
@@ -543,7 +505,7 @@ function DrawStep({ assignment, totalSteps, onSubmit }: StepProps & { totalSteps
                         <button
                           key={option}
                           type="button"
-                          className={cx(styles.popRow, styles.inkRow, active && styles.popRowActive)}
+                          className={cx(styles.inkRow, active && styles.inkRowActive)}
                           aria-pressed={active}
                           aria-label={copy.inkAria(copy.colorMenu[option] ?? option)}
                           onClick={() => pickColor(option)}
@@ -571,7 +533,7 @@ function DrawStep({ assignment, totalSteps, onSubmit }: StepProps & { totalSteps
               disabled={strokes.length === 0 || busy}
               aria-label={copy.undoAria}
             >
-              {isPhone ? copy.undoShort : copy.undo}
+              {isCompact ? copy.undoShort : copy.undo}
             </Button>
             <Button
               variant="secondary"
@@ -581,7 +543,7 @@ function DrawStep({ assignment, totalSteps, onSubmit }: StepProps & { totalSteps
               disabled={redoStack.length === 0 || busy}
               aria-label={copy.redoAria}
             >
-              {isPhone ? copy.redoShort : copy.redo}
+              {isCompact ? copy.redoShort : copy.redo}
             </Button>
             <Button
               variant="secondary"
@@ -590,7 +552,7 @@ function DrawStep({ assignment, totalSteps, onSubmit }: StepProps & { totalSteps
               onClick={() => setConfirmClear(true)}
               disabled={strokes.length === 0 || busy}
             >
-              {isPhone ? copy.clearShort : copy.clear}
+              {isCompact ? copy.clearShort : copy.clear}
             </Button>
           </div>
 
@@ -600,28 +562,21 @@ function DrawStep({ assignment, totalSteps, onSubmit }: StepProps & { totalSteps
             </p>
           ) : null}
 
-          <div className={styles.drawFooter}>
-            <p className={styles.statusLine}>
-              {copy.status(width, copy.colorDisplay[color] ?? color)}
-            </p>
+          <div className={styles.submitRow}>
             <Button variant="primary" className={styles.passBtn} onClick={() => void submit()} disabled={busy}>
               {busy ? strings.turn.passing : strings.turn.pass}
             </Button>
           </div>
         </div>
 
-        <MarginNote
-          eyebrow={copy.previousLabel}
-          title={previousText}
-          body={copy.foldedNote}
-          note={copy.handNote}
-          className={cx(styles.marginCard, styles.drawMargin)}
-        />
+        <aside className={styles.visibleCard} aria-label={copy.previousLabel}>
+          <p className={styles.visibleEyebrow}>{copy.previousLabel}</p>
+          <p className={styles.visibleText}>{previousText}</p>
+        </aside>
       </div>
 
       {confirmClear ? (
         <ConfirmModal
-          eyebrow={strings.common.dialogEyebrow}
           title={copy.clearTitle}
           body={copy.clearBody}
           confirmLabel={copy.clearConfirm}
@@ -683,9 +638,14 @@ function InterpretStep({ assignment, onSubmit }: StepProps): JSX.Element {
   return (
     <div className={styles.interpretGrid}>
       <div className={styles.interpretLeft}>
-        <p className={styles.visibleLabel}>{copy.previousLabel}</p>
+        <p className={styles.visibleEyebrow}>{copy.previousLabel}</p>
         <div className={styles.visibleFrame}>
-          <DrawingView drawing={drawing} label={copy.drawingAlt} grid="full" />
+          <DrawingView
+            drawing={drawing}
+            label={copy.drawingAlt}
+            grid="none"
+            className={styles.interpretDrawing}
+          />
           {isBlank ? <p className={styles.blankDrawing}>{copy.blankDrawing}</p> : null}
         </div>
       </div>
@@ -707,18 +667,15 @@ function InterpretStep({ assignment, onSubmit }: StepProps): JSX.Element {
               onKeyDown={onKeyDown}
               placeholder={copy.placeholder}
               maxLength={limit}
-              rows={4}
+              rows={5}
               autoFocus
               aria-invalid={Boolean(error)}
-              aria-describedby="interpret-helper interpret-error"
+              aria-describedby={error ? 'interpret-counter interpret-error' : 'interpret-counter'}
             />
           </div>
-          <div className={styles.fieldFoot}>
-            <p id="interpret-helper" className={ui.helperText}>
-              {copy.helper}
-            </p>
-            <p className={styles.counter}>{copy.characters(text.length)}</p>
-          </div>
+          <p id="interpret-counter" className={styles.counter}>
+            {copy.characters(text.length)}
+          </p>
           {error ? (
             <p id="interpret-error" className={cx(ui.errorText, styles.stepError)} role="alert">
               {error}
@@ -753,7 +710,7 @@ function ReceiptCard({
   const copyAuto = strings.receipt.auto;
   const turnNo = receipt.stepIndex + 1;
   const headline = manual ? copyManual.headline[receipt.stepType] : copyAuto.headline;
-  const body = manual ? copyManual.body : copyAuto.body[receipt.stepType];
+  const body = manual ? null : copyAuto.body[receipt.stepType];
   const footer = manual ? copyManual.footer(submittedCount, receipt.totalPlayers) : copyAuto.footer;
   const eyebrow = manual ? copyManual.eyebrow(turnNo, totalSteps) : copyAuto.eyebrow(turnNo, totalSteps);
   const badge = manual ? copyManual.badge : copyAuto.badge;
@@ -763,15 +720,17 @@ function ReceiptCard({
       <p className={styles.receiptEyebrow}>{eyebrow}</p>
       <div className={styles.receiptHeadRow}>
         <span className={styles.receiptTile} aria-hidden="true">
-          <FoldMark size={24} />
+          <FoldMark size={26} />
         </span>
         <h2 className={styles.receiptHeadline}>{headline}</h2>
       </div>
-      <p className={styles.receiptBody}>{body}</p>
+      {body ? <p className={styles.receiptBody}>{body}</p> : null}
       <hr className={styles.receiptRule} />
       <div className={styles.receiptFooter}>
         <p className={styles.receiptCount}>{footer}</p>
-        <Badge tone="paper">{badge}</Badge>
+        <Badge tone="paper" className={styles.receiptBadge}>
+          {badge}
+        </Badge>
       </div>
     </section>
   );

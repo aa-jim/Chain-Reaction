@@ -44,9 +44,10 @@ import {
 } from '../domain/projections.js';
 import {
   allEligibleVotersComplete,
+  autoPassBallotsForSeat,
   countCompletedBallots,
-  eligibleVoterSeats,
   isEligibleBallotTarget,
+  votingParticipantSeats,
   votingStatusForSeat,
 } from '../domain/voting.js';
 import { KeyedLock } from '../store/locks.js';
@@ -532,6 +533,31 @@ export class RoomService {
   // Voting & scoring
   // -------------------------------------------------------------------------
 
+  /**
+   * Auto-passes every unsubmitted category for a seat (disconnect / leave).
+   * Pushes real ballots so scoring can attribute points, then finalizes if
+   * every participant is now complete.
+   */
+  private async autoPassVotesForSeatLocked(
+    room: AuthoritativeRoom,
+    seat: number,
+    now: number,
+  ): Promise<void> {
+    const ballots = autoPassBallotsForSeat(room, seat);
+    for (const ballot of ballots) {
+      room.ballots.push(ballot);
+    }
+    const player = room.players.find((p) => p.seat === seat);
+    if (player && ballots.length > 0) {
+      this.events.votingSubmitted(room.code, player.id, votingStatusForSeat(room, seat));
+    }
+    if (allEligibleVotersComplete(room)) {
+      await this.finalizeVotingLocked(room, now);
+    } else {
+      await this.persistAndBroadcast(room);
+    }
+  }
+
   private async startVotingLocked(room: AuthoritativeRoom, now: number): Promise<void> {
     room.phase = 'voting';
     room.deadline = now + this.config.votingDurationMs;
@@ -544,6 +570,16 @@ export class RoomService {
     for (const page of toRevealPages(room)) {
       this.events.revealPage(room.code, page);
     }
+
+    // Auto-pass votes for players already disconnected or left when voting opens.
+    for (const player of room.players) {
+      if (player.connected && !player.left) continue;
+      const ballots = autoPassBallotsForSeat(room, player.seat);
+      for (const ballot of ballots) {
+        room.ballots.push(ballot);
+      }
+    }
+
     for (const player of room.players) {
       if (player.left) continue;
       this.events.votingOpen(
@@ -552,6 +588,10 @@ export class RoomService {
         toVotingOpen(room, player.seat, this.config.votingDurationMs),
       );
       this.events.votingSubmitted(room.code, player.id, votingStatusForSeat(room, player.seat));
+    }
+
+    if (allEligibleVotersComplete(room)) {
+      await this.finalizeVotingLocked(room, now);
     }
   }
 
@@ -636,7 +676,12 @@ export class RoomService {
       if (!player || player.left || !player.connected) return;
       player.connected = false;
       this.ensureHost(room);
-      await this.persistAndBroadcast(room);
+      const now = this.clock();
+      if (room.phase === 'voting') {
+        await this.autoPassVotesForSeatLocked(room, player.seat, now);
+      } else {
+        await this.persistAndBroadcast(room);
+      }
     });
   }
 
@@ -735,8 +780,7 @@ export class RoomService {
           await this.persistAndBroadcast(room);
         }
       } else if (room.phase === 'voting') {
-        if (allEligibleVotersComplete(room)) await this.finalizeVotingLocked(room, now);
-        else await this.persistAndBroadcast(room);
+        await this.autoPassVotesForSeatLocked(room, player.seat, now);
       } else {
         await this.persistAndBroadcast(room);
       }

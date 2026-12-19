@@ -3,7 +3,6 @@ import type { Entry, RevealPage, RoomState } from '@exquisite-chain/shared-types
 import { DrawingView } from '../components/drawing';
 import { Button, ScreenHeader, cx } from '../components/ui';
 import { strings } from '../content/strings';
-import { endsOnGuess } from '../lib/steps';
 import styles from './RevealScreen.module.css';
 
 interface RevealScreenProps {
@@ -85,9 +84,7 @@ export function RevealScreen({ room, pages, actionLabel, onAction }: RevealScree
   const index = rawIndex < 0 ? 0 : rawIndex;
   const page = total > 0 ? pages[Math.min(index, total - 1)] : undefined;
 
-  const header = (
-    <ScreenHeader eyebrow={copy.eyebrow} title={copy.title} lead={copy.lead} />
-  );
+  const header = <ScreenHeader title={copy.title} />;
 
   if (!page) {
     return (
@@ -103,8 +100,11 @@ export function RevealScreen({ room, pages, actionLabel, onAction }: RevealScree
   const ownerName = nameForSeat(room, page.ownerSeat);
   const entries = page.entries.slice().sort((a, b) => a.step - b.step);
   const columns = Math.max(1, Math.ceil(entries.length / 2));
-  const gridStyle = { '--reveal-cols': columns } as CSSProperties;
-  const endsOn = endsOnGuess(room.totalSteps) ? 'GUESS' : 'DRAWING';
+  const rows = Math.max(1, Math.ceil(entries.length / 2));
+  const gridStyle = {
+    '--reveal-cols': columns,
+    '--reveal-rows': rows,
+  } as CSSProperties;
 
   const step = (delta: number) => {
     if (total < 2) return;
@@ -162,8 +162,10 @@ export function RevealScreen({ room, pages, actionLabel, onAction }: RevealScree
                           setPickerOpen(false);
                         }}
                       >
-                        <span>{copy.pickerItem(candidate.pageNumber, name)}</span>
-                        {active ? <span aria-hidden="true">{copy.pickerSelected}</span> : null}
+                        <span>
+                          {active ? `${copy.pickerSelected} ` : ''}
+                          {copy.pickerItem(candidate.pageNumber, name)}
+                        </span>
                       </button>
                     );
                   })}
@@ -201,8 +203,6 @@ export function RevealScreen({ room, pages, actionLabel, onAction }: RevealScree
           />
         ))}
       </div>
-
-      <p className={styles.pageFooter}>{copy.footer(page.pageNumber, entries.length, endsOn)}</p>
     </>
   );
 }

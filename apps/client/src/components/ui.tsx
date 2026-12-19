@@ -7,10 +7,11 @@ import {
 } from 'react';
 import { Link } from 'react-router-dom';
 import { TIMEOUT_WARNING_SECONDS, type EntryType } from '@exquisite-chain/shared-types';
+import foldedTitle from '../assets/folded-title.png';
 import { strings } from '../content/strings';
 import { stepLabel, stepTypeFor } from '../lib/steps';
 import { formatClock, pad2, useNow } from '../lib/useNow';
-import { FoldMark, SeatGlyph } from './icons';
+import { SeatGlyph } from './icons';
 import styles from './ui.module.css';
 
 export function cx(...values: Array<string | false | null | undefined>): string {
@@ -18,28 +19,28 @@ export function cx(...values: Array<string | false | null | undefined>): string 
 }
 
 // ---------------------------------------------------------------------------
-// Chrome: masthead, colophon, page frame
+// Chrome: floating paper navigation rail, page frame
 // ---------------------------------------------------------------------------
 
 export type MastheadMeta = { kind: 'tagline' } | { kind: 'room'; code: string };
 
 export function Wordmark({ to }: { to?: string }) {
-  const inner = (
-    <>
-      <span className={styles.printMark}>
-        <FoldMark size={18} />
-      </span>
-      <span className={styles.wordmarkText}>{strings.brand.name}</span>
-    </>
+  const image = (
+    <img
+      src={foldedTitle}
+      alt={strings.brand.name}
+      className={styles.wordmarkImg}
+      draggable={false}
+    />
   );
   if (to) {
     return (
       <Link to={to} className={styles.wordmark} aria-label={strings.brand.printMarkLabel}>
-        {inner}
+        {image}
       </Link>
     );
   }
-  return <span className={styles.wordmark}>{inner}</span>;
+  return <span className={styles.wordmark}>{image}</span>;
 }
 
 export function Masthead({ meta, right }: { meta: MastheadMeta; right?: ReactNode }) {
@@ -47,13 +48,13 @@ export function Masthead({ meta, right }: { meta: MastheadMeta; right?: ReactNod
     <header className={styles.masthead}>
       <div className={styles.mastheadInner}>
         <div className={styles.mastheadLeft}>
-          <Wordmark to={meta.kind === 'tagline' ? '/' : undefined} />
+          <Wordmark to="/" />
           {meta.kind === 'tagline' ? (
             <p className={styles.mastheadTagline}>{strings.brand.tagline}</p>
           ) : (
             <p className={styles.mastheadRoom}>
               <span className={styles.mastheadRoomWord}>
-                {strings.common.roomWord} {strings.common.roomSeparator}{' '}
+                {strings.common.roomWord} {strings.common.roomSeparator}
               </span>
               <span>{meta.code}</span>
             </p>
@@ -65,22 +66,6 @@ export function Masthead({ meta, right }: { meta: MastheadMeta; right?: ReactNod
   );
 }
 
-export function Colophon({ index, flow = true }: { index?: number; flow?: boolean }) {
-  return (
-    <footer className={styles.colophon}>
-      <div className={styles.colophonInner}>
-        <span className={styles.colophonImprint}>{strings.brand.imprint}</span>
-        {flow ? <span className={styles.colophonFlow}>{strings.brand.footerFlow}</span> : null}
-        {index !== undefined ? (
-          <span className={styles.colophonIndex} aria-hidden={flow ? undefined : true}>
-            {pad2(index)} / {pad2(strings.screens.outOf)}
-          </span>
-        ) : null}
-      </div>
-    </footer>
-  );
-}
-
 interface SiteChromeProps {
   meta: MastheadMeta;
   right?: ReactNode;
@@ -89,23 +74,23 @@ interface SiteChromeProps {
   children: ReactNode;
 }
 
-/** Page frame: masthead, content column, colophon footer pinned to the bottom. */
-export function SiteChrome({ meta, right, index, flow = true, children }: SiteChromeProps) {
+/** Page frame: floating navigation rail, content column, no footer. */
+export function SiteChrome({ meta, right, children }: SiteChromeProps) {
   return (
     <div className={styles.shell}>
       <Masthead meta={meta} right={right} />
       <main className={styles.main}>
         <div className={styles.content}>{children}</div>
       </main>
-      <Colophon index={index} flow={flow} />
     </div>
   );
 }
 
 export function RulesButton() {
   return (
-    <Link to="/how-to-play" className={cx(styles.btn, styles.btnSecondary, styles.btnMd)}>
-      {strings.common.rules}
+    <Link to="/how-to-play" className={styles.navPill} aria-label={strings.common.rulesAria}>
+      <span className={styles.navPillIcon} aria-hidden="true" />
+      <span>{strings.common.rules}</span>
     </Link>
   );
 }
@@ -135,7 +120,7 @@ export function Eyebrow({ tone = 'accent', className, children, ...rest }: Eyebr
 }
 
 interface ScreenHeaderProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   lead?: string;
   badge?: ReactNode;
@@ -146,10 +131,12 @@ interface ScreenHeaderProps {
 export function ScreenHeader({ eyebrow, title, lead, badge, titleId, className }: ScreenHeaderProps) {
   return (
     <header className={cx(styles.screenHeader, className)}>
-      <div className={styles.eyebrowRow}>
-        <Eyebrow>{eyebrow}</Eyebrow>
-        {badge ? <div className={styles.headerBadge}>{badge}</div> : null}
-      </div>
+      {eyebrow || badge ? (
+        <div className={styles.eyebrowRow}>
+          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : <span />}
+          {badge ? <div className={styles.headerBadge}>{badge}</div> : null}
+        </div>
+      ) : null}
       <h1 id={titleId} className={styles.screenTitle}>
         {title}
       </h1>
@@ -247,7 +234,7 @@ export function TimerBadge({ deadline, frozenZero = false, warning = false, clas
     <span
       className={cx(styles.timerBadge, danger && styles.timerBadgeDanger, className)}
       role="timer"
-      aria-label={`${clock}${showLeft ? ' left' : ''}`}
+      aria-label={showLeft ? strings.common.minutesLeft(clock) : clock}
     >
       {clock}
       {showLeft ? ' LEFT' : ''}
@@ -319,45 +306,6 @@ export function StepTracker({ totalSteps, currentStep, className }: StepTrackerP
 
 export function StepProgress({ types }: { types: EntryType[] }) {
   return <span className={styles.srOnly}>{types.join(' → ')}</span>;
-}
-
-// ---------------------------------------------------------------------------
-// Margin note
-// ---------------------------------------------------------------------------
-
-interface MarginNoteProps {
-  eyebrow: string;
-  title: string;
-  body?: string;
-  note?: string;
-  className?: string;
-  titleAs?: 'h2' | 'h3' | 'p';
-}
-
-export function MarginNote({
-  eyebrow,
-  title,
-  body,
-  note,
-  className,
-  titleAs = 'h2',
-}: MarginNoteProps) {
-  const TitleTag = titleAs;
-  return (
-    <aside className={cx(styles.marginNote, className)}>
-      <Eyebrow tone="leaf" className={styles.marginEyebrow}>
-        {eyebrow}
-      </Eyebrow>
-      <TitleTag className={styles.marginTitle}>{title}</TitleTag>
-      {body ? <p className={styles.marginBody}>{body}</p> : null}
-      {note ? (
-        <>
-          <hr className={styles.marginRule} />
-          <p className={styles.marginHand}>{note}</p>
-        </>
-      ) : null}
-    </aside>
-  );
 }
 
 // ---------------------------------------------------------------------------
@@ -453,7 +401,7 @@ export function Modal({ labelledBy, onClose, children, className, dismissOnScrim
 // ---------------------------------------------------------------------------
 
 interface ConfirmModalProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   body: ReactNode;
   note?: string;
@@ -473,16 +421,15 @@ export function ConfirmModal({
   note,
   confirmLabel,
   cancelLabel,
-  destructive = false,
   busy = false,
   error,
   onConfirm,
   onCancel,
-}: ConfirmModalProps) {
+}: ConfirmModalProps): JSX.Element {
   const titleId = 'confirm-modal-title';
   return (
     <Modal labelledBy={titleId} onClose={busy ? undefined : onCancel}>
-      <Eyebrow>{eyebrow}</Eyebrow>
+      {eyebrow ? <p className={cx(styles.eyebrow, styles.modalEyebrow)}>{eyebrow}</p> : null}
       <h2 id={titleId} className={styles.modalTitle}>
         {title}
       </h2>
@@ -497,12 +444,7 @@ export function ConfirmModal({
         <Button variant="secondary" block onClick={onCancel} disabled={busy}>
           {cancelLabel}
         </Button>
-        <Button
-          variant={destructive ? 'primary' : 'primary'}
-          block
-          onClick={onConfirm}
-          disabled={busy}
-        >
+        <Button variant="primary" block onClick={onConfirm} disabled={busy}>
           {confirmLabel}
         </Button>
       </div>

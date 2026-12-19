@@ -7,30 +7,23 @@
 }
 
 .title {
-  margin-top: 8px;
+  margin-top: 7px;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--text-title-xl);
-  line-height: var(--lh-display);
+  line-height: 1.06;
   letter-spacing: -0.022em;
   color: var(--color-ink);
   font-variation-settings: 'SOFT' 0, 'WONK' 1;
+  text-shadow: var(--shadow-title);
   overflow-wrap: anywhere;
 }
 
-.lead {
-  margin-top: 8px;
-  font-size: var(--text-lead);
-  line-height: 1.45;
-  color: var(--color-ink);
-  max-width: 62ch;
-}
-
 .grid {
-  margin-top: 24px;
+  margin-top: 20px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 410px;
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr) 422px;
+  gap: 20px;
   align-items: start;
 }
 
@@ -41,124 +34,162 @@
 .steps {
   list-style: none;
   margin: 0;
-  padding: 20px 24px 22px;
+  padding: 19px;
+  display: grid;
+  gap: 10px;
   background: var(--color-paper);
   border: var(--border);
-  display: grid;
-  gap: 15px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card-soft);
 }
 
 .step {
   display: flex;
-  align-items: flex-start;
-  gap: 16px;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
 }
 
 .stepNo {
   flex: none;
-  width: 28px;
-  height: 24px;
+  width: 31px;
+  height: 26px;
   display: inline-grid;
   place-items: center;
-  background: var(--color-badge-bg);
   border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--color-badge-bg);
   font-family: var(--font-mono);
   font-weight: 500;
   font-size: var(--text-mono-sm);
   letter-spacing: 0.02em;
+  line-height: 1;
   color: var(--color-ink);
+}
+
+.step:nth-child(1) .stepNo {
+  background: var(--c-yellow);
+}
+
+.step:nth-child(2) .stepNo {
+  background: var(--c-salmon);
+}
+
+.step:nth-child(3) .stepNo {
+  background: var(--c-cover-player);
+}
+
+.step:nth-child(4) .stepNo {
+  background: var(--c-butter);
 }
 
 .stepBody {
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .stepTitle {
-  font-family: var(--font-display);
+  margin: 0;
+  font-family: var(--font-ui);
   font-weight: 700;
-  font-size: 20px;
-  line-height: var(--lh-display);
-  letter-spacing: -0.01em;
+  font-size: 18px;
+  line-height: 20px;
+  letter-spacing: -0.005em;
   color: var(--color-ink);
-  font-variation-settings: 'SOFT' 0, 'WONK' 1;
 }
 
 .stepText {
-  margin-top: 2px;
-  font-size: var(--text-body);
-  line-height: 1.45;
+  margin-top: 1px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 20px;
   color: var(--color-ink);
 }
 
 .finePrint {
-  padding: 20px 22px 22px;
+  min-width: 0;
+  padding: 19px;
+  background: var(--color-margin-bg);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card-soft);
 }
 
 .fineEyebrow {
-  margin-bottom: 8px;
+  margin-bottom: 9px;
 }
 
 .fineTitle {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 30px;
-  line-height: var(--lh-display);
-  letter-spacing: -0.015em;
+  font-size: 23px;
+  line-height: 1.13;
+  letter-spacing: -0.012em;
   color: var(--color-ink);
   font-variation-settings: 'SOFT' 0, 'WONK' 1;
 }
 
+.fineTitleScoring {
+  font-size: 21px;
+}
+
 .fineText {
   margin-top: 8px;
-  font-size: var(--text-body);
-  line-height: 1.5;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 20px;
   color: var(--color-ink);
 }
 
 .fineRule {
   border: none;
-  border-top: 1px solid var(--color-leaf);
-  margin: 16px 0 12px;
+  border-top: 1px solid var(--color-teal);
+  margin: 10px 0;
 }
 
 .backRow {
-  margin-top: 20px;
+  margin-top: 22px;
   display: flex;
 }
 
 .backButton {
   min-height: 44px;
-  padding: 0 20px;
-  box-shadow: none;
+  padding: 0 18px;
+  font-size: 14px;
 }
 
 @media (max-width: 1024px) {
   .grid {
-    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 20px;
   }
 }
 
 @media (max-width: 760px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
   }
 }
 
 @media (max-width: 600px) {
+  .grid {
+    margin-top: 18px;
+  }
+
+  .steps,
+  .finePrint {
+    padding: 13px;
+    border-radius: var(--radius-md);
+  }
+
   .steps {
-    padding: 16px 16px 18px;
-    gap: 14px;
+    gap: 10px;
   }
 
-  .step {
-    gap: 12px;
-  }
-
-  .fineTitle {
-    font-size: 26px;
-  }
-
-  .backButton {
-    width: 100%;
+  .backRow {
+    margin-top: 16px;
   }
 }

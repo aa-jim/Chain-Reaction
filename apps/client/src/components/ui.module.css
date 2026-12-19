@@ -1,68 +1,58 @@
-/* Shared primitives. Values follow docs/design-tokens.md. */
+/* Shared primitives for the redesigned paper-and-ink interface. */
 
 .shell {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--color-bg);
 }
 
-/* --- Masthead ------------------------------------------------------------ */
+/* --- Navigation rail ------------------------------------------------------ */
 
 .masthead {
-  height: var(--masthead-h);
   flex: none;
+  margin: 12px var(--rail-inset) 0;
+  height: var(--rail-h);
   background: var(--color-paper);
-  border-bottom: var(--border);
+  border: var(--border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-card-soft);
 }
 
 .mastheadInner {
   height: 100%;
-  padding: 0 var(--gutter);
+  padding: 0 10px 0 6px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 16px;
 }
 
 .mastheadLeft {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 40px;
   min-width: 0;
+  height: 100%;
 }
 
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  flex: none;
+  height: 100%;
   text-decoration: none;
-  color: var(--color-ink);
-  flex: none;
 }
 
-.printMark {
-  width: 32px;
-  height: 32px;
+.wordmarkImg {
+  height: 56px;
+  width: auto;
+  max-width: none;
   flex: none;
-  display: grid;
-  place-items: center;
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
-  border-radius: var(--radius-xs);
-}
-
-.wordmarkText {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--text-brand);
-  line-height: var(--lh-display);
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  font-variation-settings: 'SOFT' 0, 'WONK' 1;
+  user-select: none;
 }
 
 .mastheadTagline {
+  display: none;
   font-family: var(--font-mono);
   font-weight: 500;
   font-size: var(--text-mono);
@@ -75,13 +65,22 @@
 }
 
 .mastheadRoom {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
   font-family: var(--font-mono);
   font-weight: 500;
   font-size: var(--text-mono);
-  letter-spacing: var(--tracking-mono);
+  letter-spacing: 0.08em;
   color: var(--color-muted);
   text-transform: uppercase;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mastheadRoom span:last-child {
+  color: var(--color-ink);
 }
 
 .mastheadRight {
@@ -89,47 +88,54 @@
   align-items: center;
   gap: 10px;
   flex: none;
+  position: relative;
 }
 
-/* --- Colophon ------------------------------------------------------------ */
-
-.colophon {
-  flex: none;
-  min-height: var(--colophon-h);
-  background: var(--color-footer-bg);
-  color: var(--color-footer-ink);
-}
-
-.colophonInner {
-  min-height: var(--colophon-h);
-  padding: 0 var(--gutter);
-  display: flex;
+.navPill {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: var(--text-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.colophonImprint {
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  background: var(--color-badge-bg);
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-hard-xs);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: var(--text-button);
+  line-height: 1.2;
+  color: var(--color-ink);
+  text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease);
 }
 
-.colophonFlow {
-  margin-left: auto;
-  white-space: nowrap;
+
+.navPill:hover {
+  background: var(--c-yellow-deep);
 }
 
-.colophonIndex {
-  display: none;
-  margin-left: auto;
-  white-space: nowrap;
+.navPill:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
 }
 
-/* --- Main column --------------------------------------------------------- */
+.navPillIcon {
+  width: 15px;
+  height: 12px;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: url('../assets/icon-book.svg') center / contain no-repeat;
+  mask: url('../assets/icon-book.svg') center / contain no-repeat;
+}
+
+/* --- Main column ---------------------------------------------------------- */
 
 .main {
   flex: 1 0 auto;
@@ -140,10 +146,10 @@
   width: 100%;
   max-width: calc(var(--content-max) + var(--gutter) * 2);
   margin: 0 auto;
-  padding: 33px var(--gutter) 48px;
+  padding: var(--content-top) var(--gutter) 56px;
 }
 
-/* --- Typography ---------------------------------------------------------- */
+/* --- Typography ----------------------------------------------------------- */
 
 .eyebrow {
   font-family: var(--font-mono);
@@ -152,7 +158,7 @@
   letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
   color: var(--color-accent);
-  line-height: var(--lh-body);
+  line-height: 1.36;
 }
 
 .eyebrowLeaf {
@@ -169,14 +175,11 @@
 
 .eyebrowRow {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   min-height: 26px;
-}
-
-.eyebrowRow .eyebrow {
-  padding-top: 4px;
+  margin-bottom: 12px;
 }
 
 .headerBadge {
@@ -187,14 +190,14 @@
 }
 
 .screenTitle {
-  margin-top: 8px;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: var(--text-title-xl);
-  line-height: var(--lh-display);
-  letter-spacing: -0.022em;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   color: var(--color-ink);
   font-variation-settings: 'SOFT' 0, 'WONK' 1;
+  text-shadow: var(--shadow-title);
   overflow-wrap: anywhere;
 }
 
@@ -202,23 +205,23 @@
   margin-top: 8px;
   font-size: var(--text-lead);
   line-height: 1.45;
-  color: var(--color-ink);
-  max-width: 62ch;
+  color: var(--color-muted);
+  max-width: 64ch;
 }
 
-/* --- Buttons ------------------------------------------------------------- */
+/* --- Buttons -------------------------------------------------------------- */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border: 1px solid var(--color-line);
-  border-radius: 0;
-  font-family: var(--font-body);
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
   font-weight: 700;
   font-size: var(--text-button);
-  line-height: var(--lh-body);
+  line-height: 1.2;
   text-decoration: none;
   text-align: center;
   white-space: nowrap;
@@ -230,14 +233,14 @@
 }
 
 .btnMd {
-  min-height: 44px;
-  padding: 0 18px;
+  min-height: 42px;
+  padding: 0 22px;
 }
 
 .btnSm {
   min-height: 36px;
-  padding: 0 14px;
-  font-size: var(--text-helper);
+  padding: 0 15px;
+  font-size: 13px;
 }
 
 .btnBlock {
@@ -246,51 +249,45 @@
 }
 
 .btnPrimary {
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
   border-color: var(--color-line);
-  box-shadow: var(--shadow-hard-sm);
+  box-shadow: var(--shadow-hard-xs);
 }
 
 .btnPrimary:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--color-accent) 86%, var(--color-ink));
+  background: color-mix(in srgb, var(--color-accent-soft) 88%, var(--color-ink));
 }
 
 .btnSecondary {
-  background: var(--color-paper);
+  background: var(--color-paper-bright);
   color: var(--color-ink);
   border-color: var(--color-line);
-  box-shadow: var(--shadow-hard-sm);
+  box-shadow: var(--shadow-hard-xs);
 }
 
 .btnSecondary:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--color-paper) 78%, var(--color-bg));
+  background: var(--color-paper);
 }
 
 .btnCream {
   background: var(--color-disabled-bg);
   color: var(--color-disabled-ink);
-  border-color: transparent;
-  box-shadow: none;
-  font-weight: 700;
-}
-
-.btnPrimary:active:not(:disabled),
-.btnSecondary:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--color-ink);
-}
-
-.btnPrimary:disabled {
-  background: var(--color-disabled-bg);
-  color: color-mix(in srgb, var(--color-disabled-ink) 72%, transparent);
   border-color: var(--color-rule);
   box-shadow: none;
 }
 
-.btnSecondary:disabled {
+.btnPrimary:active:not(:disabled),
+.btnSecondary:active:not(:disabled) {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: none;
+}
+
+.btnPrimary:disabled,
+.btnSecondary:disabled,
+.btnCream:disabled {
   background: var(--color-disabled-bg);
-  color: color-mix(in srgb, var(--color-disabled-ink) 72%, transparent);
+  color: var(--color-disabled-ink);
   border-color: var(--color-rule);
   box-shadow: none;
 }
@@ -299,24 +296,24 @@
   cursor: not-allowed;
 }
 
-/* --- Badges -------------------------------------------------------------- */
+/* --- Badges --------------------------------------------------------------- */
 
 .badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 3px 8px;
-  min-height: 21px;
+  padding: 3px 9px;
+  min-height: 24px;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-xs);
-  background: var(--color-paper);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper-bright);
   color: var(--color-ink);
   font-family: var(--font-mono);
   font-weight: 500;
-  font-size: var(--text-mono-xs);
-  letter-spacing: 0.055em;
-  line-height: 1.36;
+  font-size: var(--text-mono-sm);
+  letter-spacing: 0.05em;
+  line-height: 1.3;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -333,72 +330,76 @@
 
 .badgeRust {
   background: var(--color-accent);
+  border-color: var(--color-accent);
   color: var(--color-accent-ink);
 }
 
 .badgePeach {
   background: var(--color-alert-bg);
+  border-color: var(--c-salmon);
+  color: var(--color-accent);
 }
 
-/* --- Timer --------------------------------------------------------------- */
+/* --- Timer ---------------------------------------------------------------- */
 
 .timerBadge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 5px 10px;
+  padding: 4px 10px;
   min-height: 26px;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-xs);
+  border: var(--border);
+  border-radius: var(--radius-sm);
   background: var(--color-badge-bg);
   color: var(--color-ink);
   font-family: var(--font-mono);
   font-weight: 500;
-  font-size: 13px;
-  letter-spacing: 0.05em;
+  font-size: var(--text-mono-sm);
+  letter-spacing: 0.06em;
   line-height: 1.2;
+  text-transform: uppercase;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
 .timerBadgeDanger {
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
+  background: var(--c-salmon-soft);
 }
 
-/* --- Seat insignia ------------------------------------------------------- */
+/* --- Seat insignia -------------------------------------------------------- */
 
 .seatInsignia {
-  width: 32px;
-  height: 32px;
+  width: 35px;
+  height: 35px;
   flex: none;
   display: inline-grid;
   place-items: center;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-md);
+  border: var(--border);
+  border-radius: var(--radius-sm);
   color: var(--color-ink);
 }
 
 .seatInsigniaSm {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: var(--radius-sm);
 }
 
 .seatInsigniaMuted {
-  background: var(--color-paper);
+  background: var(--color-paper-bright);
+  color: var(--color-muted);
 }
 
 .seatTint0 {
-  background: var(--c-ochre-500);
+  background: var(--c-yellow);
 }
 
 .seatTint1 {
-  background: var(--c-moss-100);
+  background: var(--c-mint);
 }
 
 .seatTint2 {
-  background: var(--c-peach-200);
+  background: var(--c-alert);
 }
 
 .seatTint3 {
@@ -406,14 +407,14 @@
 }
 
 .seatTint4 {
-  background: var(--color-paper);
+  background: var(--color-disabled-bg);
 }
 
 .seatTint5 {
-  background: var(--c-cream);
+  background: var(--c-sand-light);
 }
 
-/* --- Step tracker -------------------------------------------------------- */
+/* --- Step tracker --------------------------------------------------------- */
 
 .stepTracker {
   list-style: none;
@@ -425,18 +426,19 @@
 
 .stepItem {
   display: grid;
-  gap: 6px;
+  gap: 7px;
   min-width: 0;
 }
 
 .stepBar {
   display: block;
   height: 3px;
-  background: var(--color-rule);
+  border-radius: 2px;
+  background: var(--c-sand-light);
 }
 
 .stepDone .stepBar {
-  background: var(--color-leaf);
+  background: var(--color-teal);
 }
 
 .stepActive .stepBar {
@@ -448,62 +450,23 @@
   font-weight: 500;
   font-size: var(--text-mono-xs);
   letter-spacing: 0.05em;
-  line-height: 1.36;
-  color: var(--color-ink);
+  line-height: 1.3;
+  color: var(--color-muted);
+  text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.stepDone .stepText {
+  color: var(--color-teal);
 }
 
 .stepActive .stepText {
   color: var(--color-accent);
 }
 
-/* --- Margin note --------------------------------------------------------- */
-
-.marginNote {
-  background: var(--color-margin-bg);
-  border: var(--border);
-  padding: 18px 18px 16px;
-  align-self: start;
-}
-
-.marginEyebrow {
-  margin-bottom: 8px;
-}
-
-.marginTitle {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--text-title);
-  line-height: var(--lh-display);
-  letter-spacing: -0.015em;
-  color: var(--color-ink);
-  font-variation-settings: 'SOFT' 0, 'WONK' 1;
-}
-
-.marginBody {
-  margin-top: 8px;
-  font-size: var(--text-body);
-  line-height: 1.5;
-  color: var(--color-ink);
-}
-
-.marginRule {
-  border: none;
-  border-top: 1px solid var(--color-leaf);
-  margin: 18px 0 10px;
-}
-
-.marginHand {
-  font-family: var(--font-hand);
-  font-weight: 700;
-  font-size: var(--text-hand);
-  line-height: var(--lh-display);
-  color: var(--color-leaf);
-}
-
-/* --- Modal --------------------------------------------------------------- */
+/* --- Modal ---------------------------------------------------------------- */
 
 .modalScrim {
   position: fixed;
@@ -517,20 +480,25 @@
 }
 
 .modalPanel {
-  width: min(476px, 100%);
+  width: min(480px, 100%);
   background: var(--color-paper);
   border: var(--border);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-modal);
-  padding: 24px;
+  padding: 24px 24px 20px;
   outline: none;
 }
 
+.modalEyebrow {
+  margin-bottom: 6px;
+  font-size: var(--text-mono-sm);
+}
+
 .modalTitle {
-  margin-top: 8px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 42px;
-  line-height: var(--lh-display);
+  font-size: 34px;
+  line-height: 1.05;
   letter-spacing: -0.02em;
   color: var(--color-ink);
   font-variation-settings: 'SOFT' 0, 'WONK' 1;
@@ -539,14 +507,14 @@
 
 .modalBody {
   margin-top: 10px;
-  font-size: 17px;
-  line-height: 1.5;
+  font-size: var(--text-body);
+  line-height: 1.46;
   color: var(--color-ink);
 }
 
 .modalNote {
   margin-top: 8px;
-  font-size: var(--text-helper);
+  font-size: 13px;
   line-height: 1.45;
   color: var(--color-muted);
 }
@@ -564,6 +532,11 @@
   gap: 10px;
 }
 
+.modalActions > :global(*) {
+  width: 100%;
+  min-height: 44px;
+}
+
 .srOnly {
   position: absolute;
   width: 1px;
@@ -576,38 +549,40 @@
   border: 0;
 }
 
-/* --- Shared screen helpers ----------------------------------------------- */
+/* --- Shared screen helpers ------------------------------------------------ */
 
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--side-width);
-  gap: 18px;
+  gap: 20px;
   align-items: start;
 }
 
 .card {
   background: var(--color-paper);
   border: var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
 .cardShadow {
-  box-shadow: var(--shadow-hard);
+  box-shadow: var(--shadow-card);
 }
 
 .field {
   display: grid;
-  gap: 7px;
+  gap: 6px;
 }
 
 .field + .field {
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .fieldLabel {
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-weight: 700;
-  font-size: 14px;
-  line-height: var(--lh-body);
+  font-size: 13px;
+  line-height: 1.3;
   color: var(--color-ink);
 }
 
@@ -622,51 +597,58 @@
 
 .input {
   width: 100%;
-  min-height: 44px;
-  padding: 9px 14px;
-  background: var(--color-paper);
+  min-height: 40px;
+  padding: 8px 14px;
+  background: var(--color-paper-bright);
   border: var(--border);
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.4;
   color: var(--color-ink);
+  transition:
+    border-color var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease);
 }
 
 .input::placeholder {
-  color: color-mix(in srgb, var(--color-muted) 78%, transparent);
+  color: color-mix(in srgb, var(--color-muted) 62%, transparent);
 }
 
-.inputError {
-  border-color: var(--color-danger);
-  box-shadow: inset 3px 0 0 var(--color-danger);
+.input:focus {
+  outline: none;
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--c-yellow) 55%, transparent);
+}
+
+.inputError,
+.inputError:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--c-salmon) 40%, transparent);
 }
 
 .helperText {
-  font-size: var(--text-helper);
+  font-size: 12px;
   line-height: 1.45;
   color: var(--color-muted);
 }
 
 .errorText {
-  font-size: var(--text-helper);
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.45;
-  color: var(--color-danger);
+  color: var(--color-accent);
 }
 
 .errorBanner {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
   padding: 10px 12px;
   background: var(--color-alert-bg);
-  border: 1px solid var(--color-danger);
-  box-shadow: inset 3px 0 0 var(--color-danger);
-  font-size: var(--text-helper);
+  border: 1px solid var(--c-salmon);
+  border-radius: var(--radius-md);
+  font-size: 13px;
   font-weight: 700;
   line-height: 1.45;
-  color: var(--color-danger);
+  color: var(--color-accent);
 }
 
 .backRow {
@@ -680,11 +662,12 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 20px 22px;
+  padding: 18px 20px;
   background: var(--color-paper);
   border: var(--border);
-  box-shadow: var(--shadow-hard);
-  font-size: var(--text-lead);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card-soft);
+  font-size: var(--text-body);
   color: var(--color-ink);
 }
 
@@ -722,31 +705,25 @@
   }
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+/* --- Responsive ----------------------------------------------------------- */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .mastheadTagline {
+    display: block;
+  }
+
+  .mastheadLeft {
+    gap: 26px;
+  }
+
+  .wordmarkImg {
+    height: 52px;
+  }
 }
 
-/* --- Responsive ---------------------------------------------------------- */
-
 @media (max-width: 1024px) {
-  .content {
-    padding-top: 32px;
-  }
-
-  .split {
-    grid-template-columns: minmax(0, 1fr) 238px;
-  }
-
   .modalTitle {
-    font-size: 36px;
+    font-size: 30px;
   }
 }
 
@@ -758,6 +735,7 @@
 
 @media (max-width: 600px) {
   .mastheadInner {
+    padding: 0 7px 0 4px;
     gap: 10px;
   }
 
@@ -765,60 +743,62 @@
     gap: 12px;
   }
 
-  .printMark {
-    width: 28px;
-    height: 28px;
-  }
-
-  .mastheadTagline {
-    display: none;
-  }
-
-  .mastheadRoom {
-    color: var(--color-ink);
-    margin-left: 2px;
-    letter-spacing: 0.05em;
+  .wordmarkImg {
+    height: 38px;
   }
 
   .mastheadRoomWord {
     display: none;
   }
 
-  .mastheadRight :global(.btn),
-  .mastheadRight a {
-    min-height: 40px;
-    padding: 0 12px;
+  .mastheadRoom {
+    color: var(--color-muted);
+    font-size: 9px;
+    gap: 0;
+    letter-spacing: 0.07em;
   }
 
-  .colophonInner {
-    font-size: 10px;
-    letter-spacing: 0.05em;
+  .navPill {
+    min-height: 42px;
+    padding: 0 16px;
+    font-size: 14px;
   }
 
-  .colophonFlow {
-    display: none;
-  }
-
-  .colophonIndex {
-    display: inline;
+  .navPillIcon {
+    width: 15px;
+    height: 12px;
   }
 
   .content {
-    padding: 24px var(--gutter) 32px;
+    padding: var(--content-top) var(--gutter) 36px;
   }
 
   .eyebrowRow {
     min-height: 24px;
+    margin-bottom: 10px;
   }
 
   .screenLead {
+    font-size: 15px;
     line-height: 1.45;
+    margin-top: 7px;
   }
 
   .timerBadge {
-    font-size: 11px;
-    padding: 4px 8px;
-    min-height: 24px;
+    font-size: 10px;
+    padding: 4px 9px;
+    min-height: 25px;
+  }
+
+  .seatInsignia {
+    width: 35px;
+    height: 35px;
+    border-radius: var(--radius-sm);
+  }
+
+  .seatInsigniaSm {
+    width: 26px;
+    height: 26px;
   }
 
   .stepTracker {
@@ -826,12 +806,8 @@
   }
 
   .stepText {
-    font-size: 9px;
+    font-size: 8px;
     letter-spacing: 0.02em;
-  }
-
-  .marginTitle {
-    font-size: 25px;
   }
 
   .modalScrim {
@@ -839,14 +815,30 @@
   }
 
   .modalPanel {
-    padding: 20px;
+    padding: 22px 18px 18px;
+    border-radius: var(--radius-lg);
   }
 
   .modalTitle {
-    font-size: 30px;
+    font-size: 28px;
   }
 
   .modalBody {
     font-size: 15px;
+  }
+
+  .modalActions > :global(*) {
+    min-height: 44px;
+  }
+
+  .input {
+    min-height: 48px;
+    font-size: 15px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+  }
+
+  .fieldLabel {
+    font-size: 13px;
   }
 }

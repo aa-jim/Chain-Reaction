@@ -276,13 +276,15 @@ function RoomView({ code, stored }: { code: string; stored: StoredSession }): JS
       </Button>
       {menuOpen ? (
         <div className={styles.menuPanel} role="dialog" aria-label={strings.common.roomMenu}>
+          <p className={styles.menuEyebrow}>
+            {strings.roomMenu.eyebrow(room?.code ?? code)}
+          </p>
           {me ? (
             <p className={styles.menuWho}>
               {me.name}
               {isHost ? strings.roomMenu.hostSuffix : ''}
             </p>
           ) : null}
-          <hr className={styles.menuRule} />
           <div className={styles.menuItems}>
             <button
               type="button"
@@ -308,7 +310,7 @@ function RoomView({ code, stored }: { code: string; stored: StoredSession }): JS
             </button>
             <button
               type="button"
-              className={cx(styles.menuItem, styles.menuItemDanger)}
+              className={styles.menuItem}
               onClick={() => {
                 setMenuOpen(false);
                 setLeaveError(null);
@@ -335,7 +337,7 @@ function RoomView({ code, stored }: { code: string; stored: StoredSession }): JS
 
       {overlay === 'reconnecting' || overlay === 'joining' ? (
         <Modal labelledBy="reconnect-title" dismissOnScrim={false}>
-          <Eyebrow>{strings.reconnect.eyebrow}</Eyebrow>
+          <Eyebrow className={ui.modalEyebrow}>{strings.reconnect.eyebrow}</Eyebrow>
           <h2 id="reconnect-title" className={ui.modalTitle}>
             {strings.reconnect.reconnectingTitle}
           </h2>
@@ -357,7 +359,7 @@ function RoomView({ code, stored }: { code: string; stored: StoredSession }): JS
 
       {overlay === 'failed' ? (
         <Modal labelledBy="reconnect-failed-title" dismissOnScrim={false}>
-          <Eyebrow>{strings.reconnect.eyebrow}</Eyebrow>
+          <Eyebrow className={ui.modalEyebrow}>{strings.reconnect.eyebrow}</Eyebrow>
           <h2 id="reconnect-failed-title" className={ui.modalTitle}>
             {strings.reconnect.failedTitle}
           </h2>
@@ -375,7 +377,7 @@ function RoomView({ code, stored }: { code: string; stored: StoredSession }): JS
 
       {overlay === 'replaced' ? (
         <Modal labelledBy="replaced-title" dismissOnScrim={false}>
-          <Eyebrow>{strings.reconnect.eyebrow}</Eyebrow>
+          <Eyebrow className={ui.modalEyebrow}>{strings.reconnect.eyebrow}</Eyebrow>
           <h2 id="replaced-title" className={ui.modalTitle}>
             {strings.reconnect.replacedTitle}
           </h2>
@@ -390,10 +392,8 @@ function RoomView({ code, stored }: { code: string; stored: StoredSession }): JS
 
       {leaveOpen ? (
         <ConfirmModal
-          eyebrow={strings.leave.eyebrow}
           title={strings.leave.title}
           body={strings.leave.body}
-          note={isHost ? strings.leave.hostNote : undefined}
           confirmLabel={leaving ? strings.leave.leaving : strings.leave.leave}
           cancelLabel={strings.leave.stay}
           busy={leaving}

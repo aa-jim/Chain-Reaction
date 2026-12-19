@@ -10,7 +10,7 @@ import {
   type VotingSubmitted,
 } from '@exquisite-chain/shared-types';
 import { DrawingView } from '../components/drawing';
-import { Badge, Button, Eyebrow, ScreenHeader, cx } from '../components/ui';
+import { Badge, Button, cx } from '../components/ui';
 import ui from '../components/ui.module.css';
 import { strings } from '../content/strings';
 import type { BallotChoice } from '../room/roomState';
@@ -185,13 +185,13 @@ export function BallotScreen({
     if (next) setActive(next);
   }, [votingStatus]);
 
-  const header = (badgeText: string) => (
-    <ScreenHeader
-      eyebrow={copy.eyebrow}
-      title={copy.title}
-      lead={copy.lead}
-      badge={<Badge tone="ochre">{badgeText}</Badge>}
-    />
+  const header = (badgeText: string, title: string = copy.title) => (
+    <header className={styles.head}>
+      <Badge tone="ochre" className={styles.counterBadge}>
+        {badgeText}
+      </Badge>
+      <h1 className={styles.title}>{title}</h1>
+    </header>
   );
 
   const totalCategories = VOTING_CATEGORIES.length;
@@ -204,18 +204,15 @@ export function BallotScreen({
     const totalVoters = votingStatus.totalPlayers;
     return (
       <>
-        <ScreenHeader
-          eyebrow={copy.eyebrow}
-          title={copy.sealed.title}
-          lead={copy.sealed.lead}
-          badge={<Badge tone="ochre">{copy.counter(totalCategories, totalCategories)}</Badge>}
-        />
+        {header(copy.counter(totalCategories, totalCategories), copy.sealed.title)}
         <section className={styles.sealedCard} aria-live="polite">
           <p className={styles.sealedEyebrow}>{copy.sealed.eyebrow}</p>
           <h2 className={styles.sealedHeadline}>{copy.sealed.headline(totalCategories)}</h2>
           <p className={styles.sealedBody}>{copy.sealed.body}</p>
           <p className={styles.sealedBadgeRow}>
-            <Badge tone="paper">{copy.sealed.badge(received, totalVoters)}</Badge>
+            <Badge tone="paper" className={styles.sealedBadge}>
+              {copy.sealed.badge(received, totalVoters)}
+            </Badge>
           </p>
         </section>
       </>
@@ -302,9 +299,9 @@ export function BallotScreen({
     if (nextCategory) setActive(nextCategory);
   };
 
-  let hint: string;
+  let hint: string | null;
   if (isLocked) hint = copy.lockedNote;
-  else if (pendingChoice) hint = copy.ineligibleNote;
+  else if (pendingChoice) hint = null;
   else hint = copy.hintChoose[active];
 
   return (
@@ -345,10 +342,7 @@ export function BallotScreen({
 
       <section className={styles.card} role="tabpanel" aria-label={meta.title}>
         <div className={styles.cardHead}>
-          <div className={styles.cardHeadText}>
-            <h2 className={styles.cardTitle}>{meta.title}</h2>
-            <p className={styles.cardDesc}>{meta.description}</p>
-          </div>
+          <h2 className={styles.cardTitle}>{meta.title}</h2>
           <Badge tone="ochre" className={styles.pointsBadge}>
             {copy.points(rules.points)}
           </Badge>
@@ -399,7 +393,7 @@ export function BallotScreen({
 
                   <div className={styles.rowControl}>
                     {own ? (
-                      <span className={styles.chipOwn}>Your page</span>
+                      <span className={styles.chipOwn}>{copy.yourPage}</span>
                     ) : selected ? (
                       <span
                         className={styles.chipSelected}
@@ -426,11 +420,7 @@ export function BallotScreen({
           </ul>
         )}
 
-        {entryLevel ? (
-          <Eyebrow tone="muted" className={cx(styles.hiddenNote, styles.hiddenNoteText)}>
-            {copy.entryHiddenNote}
-          </Eyebrow>
-        ) : null}
+        {entryLevel ? <p className={styles.hiddenNote}>{copy.entryHiddenNote}</p> : null}
       </section>
 
       <div className={styles.foot}>
@@ -438,9 +428,9 @@ export function BallotScreen({
           <p className={cx(styles.footHint, styles.footError)} role="alert">
             {error}
           </p>
-        ) : (
+        ) : hint ? (
           <p className={styles.footHint}>{hint}</p>
-        )}
+        ) : null}
         <Button
           variant="primary"
           className={styles.lockBtn}
